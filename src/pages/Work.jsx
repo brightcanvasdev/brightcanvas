@@ -99,6 +99,7 @@ const Work = () => {
               title={work.title}
               desc={work.desc}
               routeName={work.routeName}
+              mediaType={work.mediaType || "image"}
             />
           ))
         ) : (

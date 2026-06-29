@@ -4,7 +4,7 @@ const Form = () => {
   return (
     <div
       id="form"
-      className="bg-[#212121] h-full w-full lg:w-4/6 px-10 py-10 lg:py-12 lg:px-20 rounded-4xl "
+      className="bg-[#212121] h-full w-full lg:w-4/6 px-5 py-8 sm:px-10 sm:py-10 lg:py-12 lg:px-20 rounded-4xl"
     >
       <form
         action="https://getform.io/f/aroyywob"

@@ -26,7 +26,9 @@ export const fetchPublishedWorks = async () => {
         createdAt: data.createdAt?.toDate(),
         // Convert to your existing format for compatibility
         routeName: generateRouteName(data.title),
-        imgUrl: data.workImage,
+        // Prefer workMedia (new field) over workImage (legacy field)
+        imgUrl: data.workMedia || data.workImage,
+        mediaType: data.mediaType || "image",
         desc: extractDescriptionPreview(data.description),
       };
     });

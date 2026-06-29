@@ -11,9 +11,19 @@ const SolutionCardnew = ({ iconsURL, title, desc, navLink }) => {
           <img src={iconsURL} alt="" className="h-5 lg:h-6" />
         </div>
 
-        <h2 className="cabinetBold text-lg lg:text-xl">{title}</h2>
+        <h2
+          className="text-lg lg:text-xl"
+          style={{ fontFamily: "Gilroy, sans-serif", fontWeight: 500 }}
+        >
+          {title}
+        </h2>
 
-        <p className="cabinetRegular text-sm lg:text-sm ">{desc}</p>
+        <p
+          className="text-sm lg:text-sm"
+          style={{ fontFamily: "Gilroy, sans-serif", fontWeight: 400 }}
+        >
+          {desc}
+        </p>
         <LearnMore />
       </div>
     </NavLink>

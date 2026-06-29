@@ -68,6 +68,7 @@ const Solutions = () => {
 
         {SolutionsData.map((Solution) => (
           <SolutionCard
+            key={Solution.id}
             iconsURL={Solution.iconsURL}
             title={Solution.title}
             desc={Solution.desc}

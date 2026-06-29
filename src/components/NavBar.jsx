@@ -26,15 +26,15 @@ const MobileMenu = styled.ul`
   top: 80px;
   left: 0;
   transition: all 0.4s ease-in-out;
-  transform: ${({ isOpen }) =>
-    isOpen ? "translateY(0)" : "translateY(-100%)"};
+  transform: ${({ $isOpen }) =>
+    $isOpen ? "translateY(0)" : "translateY(-100%)"};
   border-radius: 0 0 20px 20px;
 
   box-shadow:
     rgba(255, 255, 255, 0.1) 0px 3px 10px,
     rgba(255, 255, 255, 0.2) 0px 6px 6px;
-  opacity: ${({ isOpen }) => (isOpen ? "100%" : "0")};
-  z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
+  opacity: ${({ $isOpen }) => ($isOpen ? "100%" : "0")};
+  z-index: ${({ $isOpen }) => ($isOpen ? "1000" : "-1000")};
 
   @media screen and (max-width: 768px) {
     display: flex;
@@ -46,8 +46,8 @@ const NavBar = () => {
   const [enabled, setEnabled] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full h-22 px-8 lg:p-0 flex items-center justify-between lg:justify-center z-40  backdrop-blur-sm bg-zinc-50/10 lg:gap-52 ">
-      <div className="">
+    <header className="fixed top-0 left-0 w-full h-22 px-6 lg:px-8 flex items-center justify-between md:justify-center z-40 backdrop-blur-sm bg-zinc-50/10">
+      <div className="md:absolute md:left-8">
         <NavLink to="/">
           <img
             src="https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/MainAssets/Bright_Canvas_logo.webp"
@@ -57,7 +57,7 @@ const NavBar = () => {
         </NavLink>
       </div>
 
-      <ul className="hidden md:flex items-center justify-center list-none gap-16 text-base">
+      <ul className="hidden md:flex items-center justify-center gap-10 lg:gap-16 text-base">
         <li className="">
           <NavLink to="/">Home</NavLink>
         </li>
@@ -67,9 +67,9 @@ const NavBar = () => {
         {/* <li className="">
           <NavLink to="/work">Work</NavLink>
         </li> */}
-        {/* <li className="">
+        <li className="">
           <NavLink to="/design">Design</NavLink>
-        </li> */}
+        </li>
         <li className="">
           <NavLink to="/tech">Tech</NavLink>
         </li>
@@ -82,7 +82,7 @@ const NavBar = () => {
       </ul>
 
       <MobileMenu
-        isOpen={isOpen}
+        $isOpen={isOpen}
         className="lg:hidden  backdrop-blur-xl text-white bg-black  "
       >
         <li className="">
@@ -106,7 +106,7 @@ const NavBar = () => {
             About
           </NavLink>
         </li>
-        {/* <Divider className="" />
+        <Divider className="" />
         <li className="">
           <NavLink
             to="/design"
@@ -116,7 +116,7 @@ const NavBar = () => {
           >
             Design
           </NavLink>
-        </li> */}
+        </li>
         <Divider className="" />
         <li className="">
           <NavLink
@@ -152,15 +152,14 @@ const NavBar = () => {
         </li>
       </MobileMenu>
 
-      <div className="hidden md:block">
-        {/* <Button Content={"Lets Talk"} /> */}
-        <NavLink to="/contact">
-          <Button
-            checked={enabled}
-            onChange={(e) => setEnabled(e.target.checked)}
-            Content={"LET'S TALK"}
-          />
-        </NavLink>
+      <div className="hidden md:block md:absolute md:right-8">
+        {/* Remove NavLink wrapper — Button renders its own <a> internally */}
+        <Button
+          checked={enabled}
+          onChange={(e) => setEnabled(e.target.checked)}
+          Content={"LET'S TALK"}
+          href="/contact"
+        />
       </div>
 
       <Mobileicon onClick={() => setisOpen(!isOpen)}>

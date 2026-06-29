@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import Hero from "../sections/Hero";
 import Solutions from "../sections/Solutions";
 import Process from "../sections/Process";
+import CurvedGallery from "../sections/CurvedGallery";
 import OurWork from "../sections/OurWork";
 import BannerCarousel from "../sections/BannerCarousel";
 import Contact from "../sections/Contact";
@@ -24,6 +25,7 @@ const Home = () => {
       <Solutions />
       <Process />
       {/* <ImgCarousel /> */}
+      <CurvedGallery />
       <OurWork />
       {/* <BannerCarousel /> */}
       <Contact />

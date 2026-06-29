@@ -51,29 +51,37 @@ tailwindSCrollbar();
 }
 
 .cabinetThin {
-  font-family: "CabinetGrotesk-Thin";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 100;
 }
 
 .cabinetExtraLight {
-  font-family: "CabinetGrotesk-Extralight";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 200;
 }
 .cabinetLight {
-  font-family: "CabinetGrotesk-Light";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 300;
 }
 .cabinetRegular {
-  font-family: "CabinetGrotesk-Regular";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 400;
 }
 .cabinetMedium {
-  font-family: "CabinetGrotesk-Medium";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 500;
 }
 .cabinetBold {
-  font-family: "CabinetGrotesk-Bold";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 700;
 }
 .cabinetExtraBold {
-  font-family: "CabinetGrotesk-Extrabold";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 800;
 }
 .cabinetBlack {
-  font-family: "CabinetGrotesk-Black";
+  font-family: "Gilroy", sans-serif;
+  font-weight: 900;
 }
 
 html {
@@ -85,7 +93,8 @@ body {
 }
 
 body {
-  font-family: CabinetGrotesk-Regular;
+  font-family: "Gilroy", sans-serif;
+  font-weight: 400;
 }
 .section {
   @apply pt-20 lg:p-32;
@@ -132,7 +141,8 @@ body {
 }
 
 .Hero-Heading {
-  font-family: "CabinetGrotesk-Extrabold";
+  font-family: "Gilroy", sans-serif !important;
+  font-weight: 400 !important;
 }
 
 /* .solutionCard {
@@ -232,4 +242,235 @@ body {
 
 .paragraph {
   @apply text-base lg:text-lg leading-7 lg:leading-10 lg:tracking-wider;
+}
+
+/* ─────────────────────────────────────────────
+   BLOG CONTENT TYPOGRAPHY
+   Applied to .blog-content wrapper in BlogPage
+───────────────────────────────────────────── */
+.blog-content {
+  color: #d4d4d4;
+  font-family: "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  font-family: "Gilroy", sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.blog-content h1 { font-size: 2rem; }
+.blog-content h2 { font-size: 1.6rem; }
+.blog-content h3 { font-size: 1.3rem; }
+.blog-content h4 { font-size: 1.1rem; }
+
+.blog-content p {
+  margin-bottom: 1.5rem;
+}
+
+.blog-content a {
+  color: #fc8817;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-content a:hover {
+  color: #face10;
+}
+
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.blog-content ul { list-style-type: disc; }
+.blog-content ol { list-style-type: decimal; }
+
+.blog-content li {
+  margin-bottom: 0.5rem;
+}
+
+.blog-content blockquote {
+  border-left: 3px solid #fc8817;
+  background: #18181b;
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  border-radius: 0 12px 12px 0;
+  color: #e4e4e7;
+  font-style: italic;
+}
+
+.blog-content img {
+  width: 100%;
+  border-radius: 16px;
+  margin: 2rem 0;
+  object-fit: cover;
+}
+
+.blog-content strong {
+  color: #ffffff;
+  font-family: "Gilroy", sans-serif;
+  font-weight: 700;
+}
+
+.blog-content em {
+  color: #a1a1aa;
+}
+
+.blog-content hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin: 2.5rem 0;
+}
+
+.blog-content code {
+  background: #27272a;
+  color: #fc8817;
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.blog-content pre {
+  background: #18181b;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.blog-content pre code {
+  background: none;
+  color: #e4e4e7;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   HERO DECORATIONS — star blink + flower spin
+───────────────────────────────────────────── */
+
+/* 4-pointed star at the bottom of "T" in True */
+.hero-star {
+  position: absolute;
+  /* sit just below and to the left of the T */
+  bottom: -0.15em;
+  left: 0.05em;
+  font-size: 0.45em;
+  color: #ffffff;
+  line-height: 1;
+  /* blink animation */
+  animation: hero-blink 1.4s ease-in-out infinite;
+  /* keep it outside the gradient clip */
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+}
+
+@keyframes hero-blink {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%       { opacity: 0.1; transform: scale(0.7); }
+}
+
+/* Flower at the top of "s" in Colors */
+.hero-flower {
+  position: absolute;
+  /* sit above and to the right of the last "s" */
+  top: -0.25em;
+  right: -0.1em;
+  font-size: 0.4em;
+  color: #ffffff;
+  line-height: 1;
+  /* spin from center */
+  transform-origin: center center;
+  animation: hero-spin 4s linear infinite;
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+}
+
+@keyframes hero-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Thin.ttf") format("truetype");
+  font-weight: 100;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-UltraLight.ttf") format("truetype");
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Light.ttf") format("truetype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/fonts/Gilroy-Black.ttf") format("truetype");
+  font-weight: 900;
+}
+html,
+body,
+*,
+*:hover,
+*:focus,
+*:active {
+  cursor: none !important;
+}
+
+/* Mobile / Touch devices */
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body,
+  *,
+  *:hover,
+  *:focus,
+  *:active {
+    cursor: auto !important;
+  }
 }

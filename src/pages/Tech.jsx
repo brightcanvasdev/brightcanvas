@@ -31,54 +31,12 @@ const Tech = () => {
 
           <div className="w-full h-full lg:h-[600px] rounded-3xl flex justify-center overflow-hidden">
             <CloudinaryVideo
-              videoUrl="https://res.cloudinary.com/dllipzmff/video/upload/v1771160520/Lead_Gen_Bot_video_ngwya1.mp4"
+              videoUrl="https://res.cloudinary.com/dllipzmff/video/upload/v1782408804/Tech_Page_banner_gftpnv.mp4"
               posterUrl="https://res.cloudinary.com/dllipzmff/image/upload/v1771165119/TechPagePoster_rdkksn.png"
               className="w-full h-full lg:h-[600px] object-cover"
             />
           </div>
         </div>
-        <section className="tech-bg flex flex-col lg:flex-row items-center justify-center w-full lg:h-screen gap-8 lg:gap-16 py-0 lg:py-12 text-left ">
-          <div className="w-full lg:w-5/6  p-8 lg:p-0">
-            <div className="w-full lg:w-1/2 leading-7">
-              <h2 className="cabinetExtraBold text-xl lg:text-3xl mb-5">
-                AI Lead Generation – LinkedIn Growth Engine
-              </h2>
-              <p className="cabinetLight text-sm lg:text-lg text-left mb-5 leading-7">
-                Turn LinkedIn into a predictable revenue machine. Our AI-powered
-                LinkedIn bot identifies your Ideal Customer Profile (ICP),
-                initiates hyper-personalized outreach, nurtures conversations,
-                qualifies prospects, and books meetings automatically.
-              </p>
-              <h4 className="cabinetMedium text-xl lg:text-xl">
-                What is Does:
-              </h4>
-              <ul className="list-disc pl-5 mb-5 cabinetLight text-sm lg:text-lg">
-                <li className="">
-                  Smart ICP targeting based on industry, role, geography &
-                  intent
-                </li>
-                <li className="">
-                  Human-like AI messaging sequences (no spam patterns)
-                </li>
-                <li className="">
-                  Automated follow-ups with behavioral triggers
-                </li>
-                <li className="">
-                  Conversation qualification & meeting booking
-                </li>
-                <li className="">CRM sync + pipeline tracking</li>
-              </ul>
-
-              <p className="cabinetLight text-sm lg:text-lg text-left mb-5">
-                Consistent inbound-quality leads without manual prospecting.
-                This isn't outreach. It's intelligent demand capture.
-              </p>
-              <br />
-              <Button Content={"BOOK FREE DEMO"} width={200} />
-            </div>
-            <div className="w-full lg:w-1/2"></div>
-          </div>
-        </section>
         <section className="flex flex-col lg:flex-row items-center justify-center w-full lg:h-max gap-8 py-0 lg:gap-16 lg:py-12 text-left  ">
           <div className="w-full lg:w-5/6  px-8 lg:p-0 flex lg:flex-row-reverse gap-8 flex-col-reverse">
             <div className="w-full lg:w-1/2 leading-7 flex flex-col justify-center items-start ">

@@ -102,11 +102,22 @@ const WorkPage = () => {
 
         {/* image */}
         <div className="rounded-3xl flex justify-center overflow-hidden">
-          <img
-            src={workData.workImage}
-            alt={workData.title}
-            className="w-full h-full lg:h-[500px] object-cover"
-          />
+          {workData.mediaType === "video" ? (
+            <video
+              src={workData.workMedia}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full lg:h-[500px] object-cover"
+            />
+          ) : (
+            <img
+              src={workData.workMedia || workData.workImage}
+              alt={workData.title}
+              className="w-full h-full lg:h-[500px] object-cover"
+            />
+          )}
         </div>
 
         {/* Description and Accordion Section */}

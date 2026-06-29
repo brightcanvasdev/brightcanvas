@@ -14,7 +14,7 @@ const worksData = [
       "https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/icons/moodboard.png",
     title: "Design",
     desc: "Where creativity awakens imagination, we craft experiences that inspire, shape brands and transform visual visions.",
-    navLink: "",
+    navLink: "design",
   },
   {
     id: 1,
@@ -60,6 +60,7 @@ const OurWork = () => {
       <div className="w-full lg:w-5/6 flex justify-center flex-col lg:flex-row gap-8 lg:gap-14">
         {worksData.map((work) => (
           <SolutionCardnew
+            key={work.id}
             iconsURL={work.iconsURL}
             title={work.title}
             desc={work.desc}
@@ -91,9 +92,8 @@ const OurWork = () => {
         )}
       </div> */}
 
-      <NavLink to="/work">
-        <Button Content={"View more"} />
-      </NavLink>
+      {/* Button navigates via href prop — no NavLink wrapper needed (avoids nested <a>) */}
+      <Button Content={"View more"} href="/work" />
     </section>
   );
 };

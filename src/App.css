@@ -1,1 +1,10 @@
 @import "tailwindcss";
+.gilroy-black {
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 900;
+}
+
+.gilroy-bold {
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 900;
+}

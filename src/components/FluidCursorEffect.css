@@ -1,0 +1,21 @@
+/*
+  FluidCursorEffect canvas
+  ─────────────────────────────────────────────
+  - Fixed fullscreen overlay
+  - pointer-events: none  →  never blocks clicks
+  - background: transparent  →  website shows through
+  - z-index: 1  →  above bg, below all content (2+) and cursor (99999)
+  - will-change + translateZ  →  own GPU compositing layer
+*/
+.fluid-cursor-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+  z-index: 1;
+  will-change: transform;
+  transform: translateZ(0);
+}

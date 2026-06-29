@@ -18,7 +18,7 @@ const About = () => {
         id="home"
         className="hero section w-full min-h-screen lg:h-screen flex flex-col justify-center items-left lg:items-center gap-8 lg:gap-2 px-8  lg:py-0 lg:pt-36 text-left lg:text-center "
       >
-        <div className=" relative tracking-wider ">
+        <div className=" relative tracking-wider mt-32">
           <h1 className="cabinetBold text-2xl lg:text-2xl lg:leading-30">
             About Bright Canvas
           </h1>

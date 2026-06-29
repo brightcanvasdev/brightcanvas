@@ -21,10 +21,10 @@ const Footer = () => {
           </li>
 
           <li className="">
-            <NavLink to="/blog">Design</NavLink>
+            <NavLink to="/design">Design</NavLink>
           </li>
           <li className="">
-            <NavLink to="/blog">Tech</NavLink>
+            <NavLink to="/tech">Tech</NavLink>
           </li>
           <li className="">
             <NavLink to="/blog">Blog</NavLink>
