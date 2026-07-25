@@ -4,8 +4,13 @@ import bulbImage from "../assets/Bulb.png";
 /**
  * HangingBulb
  *
- * Pure SVG pendulum — no framer-motion, no CSS transform on the swing.
- * The ONLY animation: groupRef.current.setAttribute("transform", `rotate(${theta}, 400, 0)`)
+ * SVG pendulum, animated via CSS transform (not the SVG `transform`
+ * attribute) so the rotation runs on the GPU compositor instead of
+ * forcing a main-thread repaint every frame:
+ *   groupRef.current.style.transform = `rotate(${theta}deg)`
+ * The cone + bulb are both inside the same transformed <g>, pivoting
+ * around (400, 0) via transformOrigin, so the beam swings with the
+ * bulb.
  *
  * viewBox is kept SHORT (0 0 800 340) so the SVG only takes up the
  * bulb + upper cone area. The logo/tagline below overlap the cone via
@@ -57,7 +62,7 @@ export default function HangingBulb() {
             }
 
             if (groupRef.current) {
-              groupRef.current.setAttribute("transform", `translate(0, ${yOffset})`);
+              groupRef.current.style.transform = `translate(0px, ${yOffset}px)`;
             }
 
             rafRef.current = requestAnimationFrame(animate);
@@ -73,14 +78,14 @@ export default function HangingBulb() {
           const theta = 28 * Math.exp(-0.03 * t) * Math.cos(2.2 * t);
 
           if (groupRef.current) {
-            groupRef.current.setAttribute("transform", `rotate(${theta}, 400, 0)`);
+            groupRef.current.style.transform = `rotate(${theta}deg)`;
           }
 
           if (Math.abs(theta) > 0.05) {
             rafRef.current = requestAnimationFrame(animate);
           } else {
             if (groupRef.current) {
-              groupRef.current.setAttribute("transform", "rotate(0, 400, 0)");
+              groupRef.current.style.transform = "rotate(0deg)";
             }
           }
         }
@@ -117,8 +122,11 @@ export default function HangingBulb() {
         pointerEvents: "none", 
         userSelect: "none",
         // Allow bulb to be visible when falling from above
-        paddingTop: "220px",
-        marginTop: "-220px"
+        //paddingTop: "220px",
+        //marginTop: "-220px"
+        paddingTop: "0px",
+        marginTop: "0px"
+
       }}
     >
       {/*
@@ -127,7 +135,8 @@ export default function HangingBulb() {
         down over the logo/form below via overflow:visible.
       */}
       <svg
-        viewBox="0 0 800 220"
+        //viewBox="0 0 800 220"\
+        viewBox="0 0 800 150"
         width="100%"
         xmlns="http://www.w3.org/2000/svg"
         style={{ overflow: "visible", display: "block", maxHeight: "180px" }}
@@ -177,35 +186,40 @@ export default function HangingBulb() {
         </defs>
 
         {/* ══════════════════════════════════════════════
-            ALL PARTS in ONE <g> — rotates around (400, 0)
-            Physics untouched — only visual geometry changed.
+            SWINGING ASSEMBLY — cone + bulb move together again.
+            The rotation is driven by a CSS transform (style.transform)
+            rather than the SVG `transform` attribute. A CSS transform
+            on a will-change/transform-promoted layer is handled by the
+            GPU compositor: the browser rasterizes this group once and
+            then just repositions that layer each frame, instead of
+            recomputing layout/paint for the whole shape 60x/sec. That's
+            what removes the jitter while still letting the beam swing
+            with the bulb.
+            transformBox: "view-box" + transformOrigin: "400px 0px"
+            keep the pivot point identical to the old attribute-based
+            rotate(theta, 400, 0).
             ══════════════════════════════════════════════ */}
-        <g ref={groupRef} transform="rotate(0, 400, 0)">
-
-          {/*
-            Cone — tight triangle matching Figma.
-            Apex at globe center (400, 148).
-            Base: 160px either side of center = 240 to 560 at y=800,
-            expanding further to ~100 to 700 at y=1600.
-          */}
+        <g
+          ref={groupRef}
+          style={{
+            willChange: "transform",
+            transformBox: "view-box",
+            transformOrigin: "400px 0px",
+          }}
+        >
           <polygon
-            points="400,148  -2000,2400  2800,2400"
+            points="400,60  -2000,2400  2800,2400"
             fill="url(#hb-cone)"
           />
-
-          
-
-          
 
           <image
             href={bulbImage}
             x="355"
-            y="70"
+            y="-20"
             width="90"
             height="130"
             preserveAspectRatio="xMidYMid meet"
           />
-
         </g>
       </svg>
     </div>

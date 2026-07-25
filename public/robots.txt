@@ -1,0 +1,25 @@
+# ==========================================
+# Bright Canvas - robots.txt
+# https://brightcanvas.in
+# ==========================================
+
+User-agent: *
+Allow: /
+
+# Allow important assets
+Allow: /assets/
+Allow: /images/
+Allow: /fonts/
+
+# Disallow sensitive folders (if they exist)
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Sitemap location
+Sitemap: https://brightcanvas.in/sitemap.xml
+
+# Host
+Host: https://brightcanvas.in

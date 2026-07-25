@@ -21,31 +21,25 @@ export default function CustomCursor() {
         x: e.clientX,
         y: e.clientY,
       });
-
-      if (!visible) {
-        setVisible(true);
-      }
+      setVisible(true);
     };
 
-    const hideCursor = (e) => {
-      // Sirf tab hide karo jab cursor browser window ke bahar chala jaye
-      if (
-        e.relatedTarget === null &&
-        (e.clientX <= 0 ||
-          e.clientY <= 0 ||
-          e.clientX >= window.innerWidth ||
-          e.clientY >= window.innerHeight)
-      ) {
-        setVisible(false);
-      }
+    const handleMouseEnter = () => {
+      setVisible(true);
+    };
+
+    const handleMouseLeave = () => {
+      setVisible(false);
     };
 
     window.addEventListener("mousemove", moveCursor);
-    window.addEventListener("mouseout", hideCursor);
+    document.addEventListener("mouseenter", handleMouseEnter);
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       window.removeEventListener("mousemove", moveCursor);
-      window.removeEventListener("mouseout", hideCursor);
+      document.removeEventListener("mouseenter", handleMouseEnter);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, [isTouchDevice]);
 

@@ -251,9 +251,17 @@ const Hero = () => {
             character inherits the gradient colour through the className.
           */}
           <span
-            className="text-6xl lg:text-8xl block p-0"
-            style={{ fontFamily: "Gilroy, sans-serif", fontWeight: 900, display: "block" }}
-          >
+              className="block p-0 whitespace-nowrap
+                         text-[2.3rem]
+                         sm:text-[3.2rem]
+                         md:text-6xl
+                         lg:text-8xl"
+              style={{
+                fontFamily: "Gilroy, sans-serif",
+                fontWeight: 900,
+                display: "block",
+              }}
+            >
 
             {/* ── "I" with star decoration ── */}
             <span className="relative inline-block">
@@ -269,14 +277,37 @@ const Hero = () => {
                 aria-hidden="true"
                 style={{
                   position: "absolute",
-                  left: "-0.2em", top: "0.1em",
-                  fontSize: "0.3em", lineHeight: 1,
-                  color: "#ffffff", WebkitTextFillColor: "#ffffff",
-                  display: "inline-block", pointerEvents: "none",rotate: "-30.27deg",
+                  left: "-0.2em",
+                  top: "0.1em",
+                  fontSize: "0.3em",
+                  lineHeight: 1,
+                  color: "#ffffff",
+                  WebkitTextFillColor: "#ffffff",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transformOrigin: "center center",
+                  pointerEvents: "none",
                 }}
-                animate={{ opacity: [1, 0.3, 1], scale: [1, 1.1, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              >✦</motion.span>
+                animate={{
+                  rotate: 360,
+                  scale: [1, 1.15, 1],
+                }}
+                transition={{
+                  rotate: {
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "linear",
+                  },
+                  scale: {
+                    duration: 1.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
+                }}
+              >
+                ✦
+              </motion.span>
             </span>
 
             {/* ── "deas " ── */}
@@ -335,12 +366,22 @@ const Hero = () => {
 
         {/* Stroke underline — unchanged */}
         <motion.img
-          src="./Images/Stroke.webp" alt=""
-          className="w-4/5 lg:w-[50%] md:w-[50%] absolute left-1/2 -translate-x-1/2 -bottom-6 lg:-bottom-2 top-43 mt-6 sm:mt-2"
-          style={{ filter: "drop-shadow(0 0 12px rgba(233,94,30,0.45))" }}
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-        />
+  src="./Images/Stroke.webp"
+  alt=""
+  className="
+    absolute
+    left-1/2
+    -translate-x-1/2
+
+    w-[65%]
+    sm:w-[58%]
+    md:w-[50%]
+    lg:w-[50%]
+  "
+  style={{ filter: "drop-shadow(0 0 12px rgba(233,94,30,0.45))" }}
+  animate={{ y: [0, -4, 0] }}
+  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+/>
       </div>
 
       {/* Tagline — unchanged */}

@@ -4,79 +4,79 @@ import { ScrollToTop } from "../utils/ScrollToTop";
 import HangingBulb from "../components/HangingBulb";
 import Footer from "../components/Footer";
 import Form from "../components/Form";
- 
+
 /* ─────────────────────────────────────────────
     IMAGES — GitHub DesignPageAssets
 ───────────────────────────────────────────── */
 const BASE =
   "https://raw.githubusercontent.com/brightcanvasdev/imagehosting/main/DesignPageAssets";
- 
+
 const initialImages = [
-  { id: "1",       src: `${BASE}/1.webp`,              alt: "Design Work 1" },
-  { id: "2",       src: `${BASE}/2.webp`,              alt: "Design Work 2" },
-  { id: "3",       src: `${BASE}/3.webp`,              alt: "Design Work 3" },
-  { id: "4",       src: `${BASE}/4.webp`,              alt: "Design Work 4" },
-  { id: "5",       src: `${BASE}/5.webp`,              alt: "Design Work 5" },
-  { id: "6",       src: `${BASE}/6.webp`,              alt: "Design Work 6" },
-  { id: "Aspiro",      src: `${BASE}/Aspiro.webp`,          alt: "Aspiro" },
-  { id: "FlashDeal",   src: `${BASE}/FlashDealBanner.webp`, alt: "Flash Deal Banner" },
-  { id: "FoodDay",     src: `${BASE}/FoodDay.webp`,          alt: "Food Day" },
-  { id: "GLASS",       src: `${BASE}/GLASS.webp`,           alt: "Glass" },
-  { id: "Investo",     src: `${BASE}/Investo.webp`,          alt: "Investo" },
-  { id: "Lakme",       src: `${BASE}/Lakme.webp`,            alt: "Lakme" },
-  { id: "Philips",     src: `${BASE}/Philips.webp`,          alt: "Philips" },
-  { id: "Sub",         src: `${BASE}/Sub.webp`,              alt: "Sub" },
-  { id: "c4",          src: `${BASE}/c4.webp`,               alt: "Creative 4" },
-  { id: "c6",          src: `${BASE}/c6.webp`,               alt: "Creative 6" },
-  { id: "e2",          src: `${BASE}/e2.webp`,               alt: "Editorial 2" },
-  { id: "goldPlus",    src: `${BASE}/goldPlus.webp`,        alt: "Gold Plus" },
-  { id: "holly",       src: `${BASE}/holly.webp`,            alt: "Holly" },
-  { id: "hollyFAMILY", src: `${BASE}/hollyFAMILY.webp`,      alt: "Holly Family" },
-  { id: "nature",      src: `${BASE}/nature.webp`,           alt: "Nature" },
-  { id: "redChilli",   src: `${BASE}/redChilli.webp`,        alt: "Red Chilli" },
-  { id: "volumeDown",  src: `${BASE}/volumeDown.webp`,       alt: "Volume Down" },
+  { id: "1", src: `${BASE}/1.webp`, alt: "Design Work 1" },
+  { id: "2", src: `${BASE}/2.webp`, alt: "Design Work 2" },
+  { id: "3", src: `${BASE}/3.webp`, alt: "Design Work 3" },
+  { id: "4", src: `${BASE}/4.webp`, alt: "Design Work 4" },
+  { id: "5", src: `${BASE}/5.webp`, alt: "Design Work 5" },
+  { id: "6", src: `${BASE}/6.webp`, alt: "Design Work 6" },
+  { id: "Aspiro", src: `${BASE}/Aspiro.webp`, alt: "Aspiro" },
+  { id: "FlashDeal", src: `${BASE}/FlashDealBanner.webp`, alt: "Flash Deal Banner" },
+  { id: "FoodDay", src: `${BASE}/FoodDay.webp`, alt: "Food Day" },
+  { id: "GLASS", src: `${BASE}/GLASS.webp`, alt: "Glass" },
+  { id: "Investo", src: `${BASE}/Investo.webp`, alt: "Investo" },
+  { id: "Lakme", src: `${BASE}/Lakme.webp`, alt: "Lakme" },
+  { id: "Philips", src: `${BASE}/Philips.webp`, alt: "Philips" },
+  { id: "Sub", src: `${BASE}/Sub.webp`, alt: "Sub" },
+  { id: "c4", src: `${BASE}/c4.webp`, alt: "Creative 4" },
+  { id: "c6", src: `${BASE}/c6.webp`, alt: "Creative 6" },
+  { id: "e2", src: `${BASE}/e2.webp`, alt: "Editorial 2" },
+  { id: "goldPlus", src: `${BASE}/goldPlus.webp`, alt: "Gold Plus" },
+  { id: "holly", src: `${BASE}/holly.webp`, alt: "Holly" },
+  { id: "hollyFAMILY", src: `${BASE}/hollyFAMILY.webp`, alt: "Holly Family" },
+  { id: "nature", src: `${BASE}/nature.webp`, alt: "Nature" },
+  { id: "redChilli", src: `${BASE}/redChilli.webp`, alt: "Red Chilli" },
+  { id: "volumeDown", src: `${BASE}/volumeDown.webp`, alt: "Volume Down" },
 ];
- 
+
 
 /* ─────────────────────────────────────────────
     CURATED CANVAS LAYOUT — pixel-based positions
 ───────────────────────────────────────────── */
 const canvasLayout = [
   // ── Row 1  ──
-  { id: "1",           left: 72,    top: 8,    w: 374, rotate: 0 },
-  { id: "2",           left: 553,   top: 8,  w: 374, rotate: 0 },
-  { id: "4",           left: 1008,    top: 8, w: 374, rotate: 0 },
+  { id: "1", left: 72, top: 8, w: 374, rotate: 0 },
+  { id: "2", left: 553, top: 8, w: 374, rotate: 0 },
+  { id: "4", left: 1008, top: 8, w: 374, rotate: 0 },
 
   // ── Row 2  ──
-  { id: "6",           left: 20,  top: 414,    w: 374, rotate: 0 },
-  { id: "goldPlus",    left: 388,  top: 414,  w: 310, rotate: 0 },
-  { id: "3",           left: 719,  top: 414,  w: 249, rotate: 0 },
-  { id: "5",           left: 1008,    top: 414,  w: 249, rotate:  0 },
+  { id: "6", left: 20, top: 414, w: 374, rotate: 0 },
+  { id: "goldPlus", left: 388, top: 414, w: 310, rotate: 0 },
+  { id: "3", left: 719, top: 414, w: 249, rotate: 0 },
+  { id: "5", left: 1008, top: 414, w: 249, rotate: 0 },
 
   // ── Row 3  ──
-  { id: "redChilli",   left: 80,  top: 831, w: 144, rotate: 0 },
-  { id: "Aspiro",      left: 237,  top:831,  w: 144, rotate:  0 },
-  { id: "FlashDeal",   left: 394,  top: 753,    w: 394, rotate:  0 },
-  { id: "Philips",     left: 815,  top: 696,  w: 566, rotate:  0 },
+  { id: "redChilli", left: 80, top: 831, w: 144, rotate: 0 },
+  { id: "Aspiro", left: 237, top: 831, w: 144, rotate: 0 },
+  { id: "FlashDeal", left: 394, top: 753, w: 394, rotate: 0 },
+  { id: "Philips", left: 815, top: 696, w: 566, rotate: 0 },
 
   // ── Row 4  ──
-  { id: "Investo",     left: 72,  top: 1067,  w: 374, rotate: 0 },
-  { id: "Lakme",       left: 526,  top: 1067,  w: 158, rotate: 0 },
-  { id: "e2",          left: 490,    top: 1240,  w: 230, rotate:  0 },
-  { id: "nature",      left: 736,  top: 1161,  w: 200, rotate:  0 },
-  { id: "Sub",         left: 987,  top: 1067,  w: 395, rotate: 0 },
-  
+  { id: "Investo", left: 72, top: 1067, w: 374, rotate: 0 },
+  { id: "Lakme", left: 526, top: 1067, w: 158, rotate: 0 },
+  { id: "e2", left: 490, top: 1240, w: 230, rotate: 0 },
+  { id: "nature", left: 736, top: 1161, w: 200, rotate: 0 },
+  { id: "Sub", left: 987, top: 1067, w: 395, rotate: 0 },
+
 
   // ── Row 5  ──
-  { id: "GLASS",       left: 72,  top: 1557,    w: 374, rotate:  0 },
-  { id: "holly",       left: 485,  top: 1520,  w: 470, rotate: 0 },
-  { id: "hollyFAMILY", left: 987,  top: 1557, w: 395, rotate:  0 },
+  { id: "GLASS", left: 72, top: 1557, w: 374, rotate: 0 },
+  { id: "holly", left: 485, top: 1520, w: 470, rotate: 0 },
+  { id: "hollyFAMILY", left: 987, top: 1557, w: 395, rotate: 0 },
 
   //--Row 6 --
-  { id: "c6",          left: 73,  top: 2031,  w: 341, rotate:  0 },
-  { id: "volumeDown",  left: 73,  top: 2372, w: 341, rotate: 0 },
-  { id: "FoodDay",     left: 73,    top: 2713,  w: 341, rotate:  0 },
-  { id: "c4",          left: 485,  top: 2152,  w: 902, rotate:  0 },
+  { id: "c6", left: 73, top: 2031, w: 341, rotate: 0 },
+  { id: "volumeDown", left: 73, top: 2372, w: 341, rotate: 0 },
+  { id: "FoodDay", left: 73, top: 2713, w: 341, rotate: 0 },
+  { id: "c4", left: 485, top: 2152, w: 902, rotate: 0 },
 ];
 
 /* ─────────────────────────────────────────────
@@ -98,9 +98,9 @@ const CanvasImage = ({ img, layout, index, onOpen }) => {
       onClick={() => { if (!isDragging) onOpen(img); }}
       className="absolute cursor-grab active:cursor-grabbing select-none group"
       style={{
-        left:   layout.left,
-        top:    layout.top,
-        width:  layout.w,
+        left: layout.left,
+        top: layout.top,
+        width: layout.w,
         rotate: layout.rotate,
         zIndex,
       }}
@@ -145,18 +145,25 @@ const heroLines = [
   { words: ["LET'S ", "\u00A0BUILD"], colors: ["text-[#4d837e]", "text-[#00aeef]"], align: "left", size: "20vw" },
   { words: ["IT ", "\u00A0RIGHT."], colors: ["text-[#3a3a3a]", "text-[#0fa651]"], align: "right", size: "25vw" },
 ];
- 
+
 /* ─────────────────────────────────────────────
     LIGHTBOX
 ───────────────────────────────────────────── */
-const Lightbox = ({ image, onClose }) => {
+//const Lightbox = ({ image, onClose }) => {
+  const Lightbox = ({ image, onClose, onPrev, onNext }) => {
   useEffect(() => {
     if (!image) return;
-    const handler = (e) => e.key === "Escape" && onClose();
+    //const handler = (e) => e.key === "Escape" && onClose();
+    const handler = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [image, onClose]);
- 
+  //}, [image, onClose]);
+  }, [image, onClose, onPrev, onNext]);
+
   return (
     <AnimatePresence>
       {image && (
@@ -182,6 +189,20 @@ const Lightbox = ({ image, onClose }) => {
               className="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl"
             />
             <button
+              onClick={(e) => { e.stopPropagation(); onPrev(); }}
+              className="absolute top-1/2 -left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); onNext(); }}
+              className="absolute top-1/2 -right-5 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
+              aria-label="Next image"
+            >
+              ›
+            </button>
+            <button
               onClick={onClose}
               className="absolute -top-5 -right-5 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
               aria-label="Close lightbox"
@@ -197,45 +218,85 @@ const Lightbox = ({ image, onClose }) => {
     </AnimatePresence>
   );
 };
- 
+
+
 /* ─────────────────────────────────────────────
     MAIN PAGE
 ───────────────────────────────────────────── */
 const Design = () => {
   ScrollToTop();
   const [images] = useState(initialImages);
-  const [lightboxImg, setLightboxImg] = useState(null);
+  //const [lightboxImg, setLightboxImg] = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const CANVAS_W = 1450;
-  const CANVAS_H = 3050;
+  // const CANVAS_H = 3065;
+
+  const IMAGE_HEIGHTS = {
+    374: 374,
+    341: 341,
+    310: 310,
+    249: 249,
+    230: 230,
+    200: 200,
+    158: 158,
+    144: 144,
+    395: 395,
+    470: 470,
+    566: 566,
+    902: 902,
+  };
+
+  const CANVAS_H =
+    Math.max(
+      ...canvasLayout.map(item => {
+        const h = IMAGE_HEIGHTS[item.w] || item.w;
+        return item.top + h;
+      })
+    ) + 10;
+
   const [scale, setScale] = useState(() =>
-  typeof window !== "undefined"
-    ? window.innerWidth < 768
-      ? window.innerWidth / 1400
-      : Math.min(window.innerWidth / CANVAS_W, 1)
-    : 1
-);
+    typeof window !== "undefined"
+      ? window.innerWidth < 768
+        ? window.innerWidth / 1400
+        : Math.min(window.innerWidth / CANVAS_W, 1)
+      : 1
+  );
   useEffect(() => {
     const onResize = () => {
-  const vw = window.innerWidth;
+      const vw = window.innerWidth;
 
-  if (vw <= 768) {
-    setScale(vw / 1400);
-  } else if (vw <= 1024) {
-    setScale(vw / 1600);
-  } else if (vw <= 1366) {
-    setScale(vw / 1450);
-  } else {
-    setScale(Math.min(vw / 1200, 1));
-  }
-};
+      if (vw <= 768) {
+        setScale(vw / 1400);
+      } else if (vw <= 1024) {
+        setScale(vw / 1600);
+      } else if (vw <= 1366) {
+        setScale(vw / 1450);
+      } else {
+        setScale(Math.min(vw / 1200, 1));
+      }
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const openLightbox = useCallback((img) => setLightboxImg(img), []);
-  const closeLightbox = useCallback(() => setLightboxImg(null), []);
- 
+  //const openLightbox = useCallback((img) => setLightboxImg(img), []);
+  //const closeLightbox = useCallback(() => setLightboxImg(null), []);
+  const openLightbox = useCallback(
+    (img) => {
+      const idx = images.findIndex((i) => i.id === img.id);
+      setLightboxIndex(idx);
+    },
+    [images]
+  );
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const showPrev = useCallback(() => {
+    setLightboxIndex((i) => (i === null ? i : (i - 1 + images.length) % images.length));
+  }, [images.length]);
+  const showNext = useCallback(() => {
+    setLightboxIndex((i) => (i === null ? i : (i + 1) % images.length));
+  }, [images.length]);
+  const lightboxImg = lightboxIndex !== null ? images[lightboxIndex] : null;
   return (
     <motion.div
       className="w-full min-h-screen bg-black text-white overflow-x-hidden"
@@ -244,7 +305,7 @@ const Design = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.7 }}
     >
- 
+
       {/* ══════════════════════════════════════
           HERO — Dynamic Line Scaling for Screen-wide Fit
           ══════════════════════════════════════ */}
@@ -257,11 +318,10 @@ const Design = () => {
             {heroLines.map((line, i) => (
               <motion.div
                 key={i}
-                className={`flex items-center w-full whitespace-nowrap overflow-visible ${
-                  line.align === "left"
+                className={`flex items-center w-full whitespace-nowrap overflow-visible ${line.align === "left"
                     ? "justify-start"
                     : "justify-start lg:justify-end"
-                }`}
+                  }`}
                 initial={{ opacity: 0, x: line.align === "left" ? -500 : 500 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, delay: i * 0.15, ease: [0.25, 0.1, 0.25, 1] }}
@@ -296,10 +356,10 @@ const Design = () => {
 
           {/* Tagline positioning */}
           <motion.p
-            className="text-project-gray text-[12px] sm:text-[14px] md:text-[18px] lg:text-[22px] px-1 md:px-0 md:ml-[12px] mt-3 md:mt-6"
+            className="text-project-gray text-[12px] sm:text-[14px] md:text-[18px] lg:text-[22px] px-1 md:px-0 md:ml-[12px] mt-3 md:mt-6 mb-1 md:mb-2"
             style={{
-              fontFamily:"Gilroy",
-              width:"100%",
+              fontFamily: "Gilroy",
+              width: "100%",
             }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -315,7 +375,7 @@ const Design = () => {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-1 md:bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          className="flex flex-col items-center gap-2 mt-12 mb-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.8 }}
@@ -330,106 +390,119 @@ const Design = () => {
           />
         </motion.div>
       </section>
- 
+
       {/* ══════════════════════════════════════
           FREEFORM CANVAS GALLERY
           ══════════════════════════════════════ */}
-      <section className="w-full bg-black pt-0 pb-12 md:pt-2 md:pb-16 overflow-hidden">
+      <section className="w-full bg-black pt-0 pb-0 md:pt-2 md:pb-0 overflow-hidden">
 
         {/* ── Desktop canvas (md+) ── */}
         <div
           className="block mx-auto overflow-visible"
           style={{
-            width:   CANVAS_W * scale,   /* visible width after scaling  */
+            width: CANVAS_W * scale,   /* visible width after scaling  */
             height: CANVAS_H * scale,   /* visible height after scaling */
           }}
         >
           {/* Inner canvas: scaled from top-left */}
-          <div
+          {/* <div
             className="relative"
             style={{
               width:           CANVAS_W,
               height:          CANVAS_H,
               transform:       `scale(${scale})`,
               transformOrigin: "top left",
+              border: "3px solid blue",
+            }}
+          > */}
+
+          <div
+            className="relative"
+            style={{
+              width: CANVAS_W,
+              height: CANVAS_H,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
             }}
           >
-          {images.map((img, index) => {
-            const layout = canvasLayout.find((l) => l.id === img.id)
-              ?? canvasLayout[index % canvasLayout.length];
-            return (
-              <CanvasImage
-                key={img.id}
-                img={img}
-                layout={layout}
-                index={index}
-                onOpen={openLightbox}
-              />
-            );
-          })}
-          </div>  {/* end inner canvas */}
-        </div>  {/* end scaled wrapper */}
 
-        {/* ── Mobile fallback (< md): simple flex-wrap of bare images ── */}
-         
-      </section>
+            {images.map((img, index) => {
+              const layout = canvasLayout.find((l) => l.id === img.id)
+                ?? canvasLayout[index % canvasLayout.length];
+              return (
+                <CanvasImage
+                  key={img.id}
+                  img={img}
+                  layout={layout}
+                  index={index}
+                  onOpen={openLightbox}
+                />
+              );
+            })}
+          </div>  {/* end inner canvas */}
+      </div>  {/* end scaled wrapper */}
+
+      {/* ── Mobile fallback (< md): simple flex-wrap of bare images ── */}
+
+    </section>
  
       {/* ══════════════════════════════════════
           CONTACT / CONNECT SECTION
           ══════════════════════════════════════ */}
-      <section className="relative w-full bg-black flex flex-col items-center px-4 sm:px-6 lg:px-20 pt-0 pb-0 overflow-hidden">
+  <section className="relative w-full bg-black flex flex-col items-center px-4 sm:px-6 lg:px-20 pt-0 pb-0 overflow-hidden">
 
-        {/* ── Hanging light bulb ── */}
-        <HangingBulb />
+    {/* ── Hanging light bulb ── */}
+    <HangingBulb />
 
-        {/* ── Logo + tagline ── */}
-        <motion.div
-          className="flex flex-col items-center gap-4 mb-8 lg:mb-12 z-10"
-          style={{ marginTop: "0", paddingTop: "clamp(80px, 15vw, 200px)" }}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-        >
-          <img
-            src="https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/MainAssets/Bright_Canvas_logo.webp"
-            alt="Bright Canvas"
-            className="h-14 sm:h-20 lg:h-32"
-          />
-          <p className="cabinetRegular text-white/80 text-sm sm:text-base lg:text-lg text-center max-w-lg leading-relaxed mt-2 px-4">
-            Because your brand deserves more than visibility.
-            <br />
-            It deserves to be{" "}
-            <span className="cabinetBold text-white">
-              felt, remembered, and chosen.
-            </span>
-          </p>
-        </motion.div>
+    {/* ── Logo + tagline ── */}
+    <motion.div
+      className="flex flex-col items-center gap-4 mb-8 lg:mb-12 z-10"
+      style={{ marginTop: "0", paddingTop: "clamp(80px, 15vw, 200px)" }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.1 }}
+    >
+      <img
+        src="https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/MainAssets/Bright_Canvas_logo.webp"
+        alt="Bright Canvas"
+        className="h-14 sm:h-20 lg:h-32"
+      />
+      <p className="cabinetRegular text-white/80 text-sm sm:text-base lg:text-lg text-center max-w-lg leading-relaxed mt-2 px-4">
+        Because your brand deserves more than visibility.
+        <br />
+        It deserves to be{" "}
+        <span className="cabinetBold text-white">
+          felt, remembered, and chosen.
+        </span>
+      </p>
+    </motion.div>
 
-        {/* ── Contact form card ── */}
-        <motion.div
-          className="w-full flex justify-center z-10 mb-16 lg:mb-24"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <Form />
-        </motion.div>
-      </section>
- 
-      {/* ══════════════════════════════════════
+    {/* ── Contact form card ── */}
+    <motion.div
+      className="w-full flex justify-center z-10 mb-16 lg:mb-24"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
+      <Form />
+    </motion.div>
+  </section>
+
+  {/* ══════════════════════════════════════
           FOOTER
           ══════════════════════════════════════ */}
-      <div className="w-full bg-black flex justify-center py-10 px-6">
-        <Footer />
-      </div>
- 
-      {/* ══════════════════════════════════════
+  <div className="w-full bg-black flex justify-center py-10 px-6">
+    <Footer />
+  </div>
+
+  {/* ══════════════════════════════════════
           LIGHTBOX
           ══════════════════════════════════════ */}
-      <Lightbox image={lightboxImg} onClose={closeLightbox} />
-    </motion.div>
+  {/*<Lightbox image={lightboxImg} onClose={closeLightbox} />*/}
+  <Lightbox image={lightboxImg} onClose={closeLightbox} onPrev={showPrev} onNext={showNext} />
+    </motion.div >
   );
 };
 

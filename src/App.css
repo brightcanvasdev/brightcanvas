@@ -8,3 +8,275 @@
   font-family: 'Gilroy', sans-serif;
   font-weight: 900;
 }
+.gradient-heading1 {
+  background: linear-gradient(90deg, #715BD4 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-heading2 {
+  background: linear-gradient(90deg, #65FF0B 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-heading3 {
+  background: linear-gradient(90deg, #FFCA48 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-heading4 {
+  background: linear-gradient(90deg, #00F2FF 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-heading5 {
+  background: linear-gradient(90deg, #E0607A 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-heading6 {
+  background: linear-gradient(90deg, #7C7BEE 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+/*.tech-page-bg {
+  position: relative;
+  background-color: #05020f;
+  background-image: url("./assets/images/tech-bg1.jpg");
+  background-image: url("C:\Users\patha\Desktop\Bright Canvas\brightcanvas\src\assets\tech-bg1.jpg");
+  background-repeat: repeat-y;      
+  background-position: top center;
+  background-size: 100% 7000;     
+  min-height: 100vh;
+}*/
+/*.tech-page-bg {
+  position: relative;
+  min-height: 100vh;
+
+  background:
+    Light overlay
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.15) 0%,
+      rgba(160,120,255,0.15) 35%,
+      rgba(120,80,255,0.35) 50%,
+      rgba(160,120,255,0.15) 65%,
+      rgba(255,255,255,0.05) 100%
+    ),
+
+
+    url("C:\Users\patha\Desktop\Bright Canvas\brightcanvas\src\assets\tech-bg1.jpg");
+
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-color: #05020f;
+}*/
+
+.tech-page-bg{
+    position:relative;
+    min-height:100vh;
+    overflow:hidden;
+    background:#05020f;
+}
+
+/* Sticky background */
+.tech-bg-wrapper{
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+/* Video */
+.tech-bg-video{
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0.20;
+
+    filter:
+        brightness(1.15)
+        contrast(1.15)
+        saturate(1.1);
+}
+
+/* Overlay */
+.tech-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(5, 2, 15, 0.783);
+}
+
+/* Content */
+.tech-content{
+
+    position:relative;
+
+    z-index:2;
+
+    margin-top:-100vh;
+}
+.mouse-glow{
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:5;
+
+    --x:50%;
+    --y:50%;
+
+    background:
+        radial-gradient(
+            150px circle at var(--x) var(--y),
+            rgba(46, 13, 193, 0.356),
+            rgba(99, 66, 247, 0.381) 30%,
+            transparent 70%
+        );
+
+    transition:
+        background .08s linear;
+}
+
+.fall-heading {
+  overflow: hidden;
+}
+
+.fall-heading .word {
+  display: inline-block;
+  margin-right: 8px;
+  will-change: transform, opacity;
+  transform-origin: center;
+}
+.letter{
+    display:inline-block;
+    transform-origin:center;
+    will-change:transform;
+}
+
+.char{
+    display:inline-block;
+    will-change:transform,opacity;
+    backface-visibility:hidden;
+    transform-style:preserve-3d;
+}
+/* Purani .mouse-glow aur .torch-video ko isse replace karein */
+
+.mouse-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Z-index ko 20 se kam ya main foreground text blocks ke back layer par rakhein */
+  z-index: 5; 
+  mix-blend-mode: screen;
+  overflow: hidden;
+  
+  /* Hardware acceleration parameters to prevent render glitches */
+  transform: translate3d(0, 0, 0);
+  will-change: background;
+  
+  background: radial-gradient(
+    circle 150px at var(--x, -500px) var(--y, -500px),
+    
+    transparent 100%
+  );
+}
+.torch-video {
+  will-change: mask-image, -webkit-mask-image;
+  
+  /* fixed positioned video ke liye client coordinates apply honge */
+  -webkit-mask-image: radial-gradient(
+    circle 180px at var(--cx, 50%) var(--cy, 50%),
+    #000000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 180px at var(--cx, 50%) var(--cy, 50%),
+    #000000 0%,
+    transparent 100%
+  );
+}
+.fall-heading {
+  opacity: 1;
+}
+
+/* Har ek letter ko target karne ke liye */
+.fall-heading .char {
+  display: inline-block;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+/*.tech-page-bg {
+  position: relative;
+  min-height: 100vh;
+
+  background-image:
+    url("C:\Users\patha\Desktop\Bright Canvas\brightcanvas\src\assets\rm378-03.jpg"),
+    url("C:\Users\patha\Desktop\Bright Canvas\brightcanvas\src\assets\278.jpg");
+
+  background-repeat:
+    no-repeat,
+    repeat-y;
+
+  background-position:
+    top center,
+    top -100px right;
+
+  background-size:
+    100% 2000px,
+    100% 2500px;
+
+  background-color: #05020f;
+}*/
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #e8571e;
+  transition: width .3s ease;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}

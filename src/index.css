@@ -86,6 +86,7 @@ tailwindSCrollbar();
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -462,7 +463,25 @@ body,
 *:active {
   cursor: none !important;
 }
+.custom-cursor {
+  width: 25px;
+  height: 25px;
+  background-color: #e8571e; /* Grey color with transparency */
+  border-radius: 50%; /* Makes it a circle */
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Prevents the cursor from blocking clicks on links/buttons */
+  z-index: 9999; /* Ensures it stays on top of all website content */
+  transform: translate(-50%, -50%); /* Centers the circle perfectly on the mouse coordinates */
+  transition: transform 0.1s ease-out; /* Adds a subtle, smooth trailing effect */
+}
 
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
 /* Mobile / Touch devices */
 @media (hover: none) and (pointer: coarse) {
   html,

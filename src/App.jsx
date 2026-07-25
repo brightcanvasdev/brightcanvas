@@ -1,11 +1,11 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 
 // Components
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
-import CustomCursor from "./components/CustomCursor";
-import FluidCursorEffect from "./components/FluidCursorEffect";
+import CustomCursor from "./components/CustomCursor1";
+//import FluidCursorEffect from "./components/FluidCursorEffect";
 
 // Pages
 import Home from "./pages/Home";
@@ -31,7 +31,7 @@ function App() {
   return (
     <BrowserRouter>
       {/* Fluid smoke trail — transparent overlay, behind cursor, above bg */}
-      <FluidCursorEffect />
+      {/*<FluidCursorEffect />/}
       {/* Custom Brush Cursor */}
       <CustomCursor />
 

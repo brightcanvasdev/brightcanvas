@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import { NavLink } from "react-router";
+import { NavLink } from "react-router-dom";
 import { MenuRounded } from "@mui/icons-material";
 import Button from "./Button";
 import Divider from "./Divider";
@@ -59,25 +59,78 @@ const NavBar = () => {
 
       <ul className="hidden md:flex items-center justify-center gap-10 lg:gap-16 text-base">
         <li className="">
-          <NavLink to="/">Home</NavLink>
+          {/*<NavLink to="/">Home</NavLink>*/}
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Home
+          </NavLink>
         </li>
         <li className="">
-          <NavLink to="/about">About</NavLink>
+          {/*<NavLink to="/about">About</NavLink>*/}
+          <NavLink
+            to="/about"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            About
+          </NavLink>
         </li>
         {/* <li className="">
           <NavLink to="/work">Work</NavLink>
         </li> */}
         <li className="">
-          <NavLink to="/design">Design</NavLink>
+          {/*<NavLink to="/design">Design</NavLink>*/}
+          <NavLink
+            to="/Design"
+            end
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Design
+          </NavLink>
         </li>
         <li className="">
-          <NavLink to="/tech">Tech</NavLink>
+          {/*<NavLink to="/tech">Tech</NavLink>*/}
+          <NavLink
+            to="/tech"
+            end
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Tech
+          </NavLink>
         </li>
         <li className="">
-          <NavLink to="/blog">Blog</NavLink>
+          {/*<NavLink to="/blog">Blog</NavLink>*/}
+          <NavLink
+            to="/blog"
+            end
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Blog
+          </NavLink>
         </li>
         <li className="">
-          <NavLink to="/contact">Contact</NavLink>
+          {/*<NavLink to="/contact">Contact</NavLink>*/}
+          <NavLink
+            to="/contact"
+            end
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Contact
+          </NavLink>
         </li>
       </ul>
 

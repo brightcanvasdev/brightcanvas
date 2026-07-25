@@ -41,22 +41,10 @@ const Footer = () => {
       {/* Socails */}
       <div className="">
         <ul className="flex justify-center items-center gap-4 lg:gap-4">
+          
           <li className="flex justify-center items-center gap-4 lg:gap-4">
             <a
-              href="https://www.instagram.com/birghtcanvas.in?igsh=MWk0amJ0MXlidDMyMA=="
-              target="_blank"
-              className="p-2 lg:p-2 border-2 border-white rounded-full hover:scale-110 transition-all ease"
-            >
-              <img
-                src="https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/icons/facebook-new.png"
-                alt=""
-                className="w-5  lg:h-6 lg:w-6"
-              />
-            </a>
-          </li>
-          <li className="flex justify-center items-center gap-4 lg:gap-4">
-            <a
-              href="https://www.instagram.com/birghtcanvas.in?igsh=MWk0amJ0MXlidDMyMA=="
+              href="https://www.instagram.com/brightcanvas.in?igsh=c3ByMHR4YTNscDF0"
               target="_blank"
               className="p-2 lg:p-2 border-2 border-white rounded-full hover:scale-110 transition-all ease"
             >
@@ -82,7 +70,7 @@ const Footer = () => {
           </li>
           <li className="flex justify-center items-center gap-4 lg:gap-4">
             <a
-              href="https://www.instagram.com/birghtcanvas.in?igsh=MWk0amJ0MXlidDMyMA=="
+              href="mailto:info@brightcanvas.in"
               target="_blank"
               className="p-2 lg:p-2 border-2 border-white rounded-full hover:scale-110 transition-all ease"
             >
