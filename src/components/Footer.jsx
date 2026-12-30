@@ -1,8 +1,17 @@
 import React from "react";
 import { NavLink } from "react-router";
 import Divider from "./Divider";
+import { useSiteContent } from "../services/siteContentService";
 
 const Footer = () => {
+  const { business = {} } = useSiteContent();
+  const details = [
+    business.legalName,
+    business.address,
+    business.phone,
+    business.gstin && `GSTIN ${business.gstin}`,
+  ].filter(Boolean);
+
   return (
     <footer className="w-[90%] p-4 lg:p-8 bg-[#212121] rounded-4xl lg:rounded-4xl flex flex-col md:flex-row justify-between items-center gap-5">
       {/* Logo */}
@@ -37,6 +46,11 @@ const Footer = () => {
         <span className="w-full lg:w-max text-gray-300 text-sm lg:text-sm">
           © 2026 Brightcanvas.in All Rights Reserved
         </span>
+        {details.length > 0 && (
+          <span className="w-full text-gray-400 text-xs text-center">
+            {details.join(" · ")}
+          </span>
+        )}
       </div>
       {/* Socails */}
       <div className="">

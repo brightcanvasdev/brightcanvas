@@ -5,6 +5,8 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import { DEFAULT_TAGLINE } from "../seo/site";
+import { useSiteContent } from "../services/siteContentService";
 import Button from "../components/Button";
 
 /* ─────────────────────────────────────────────
@@ -110,6 +112,7 @@ const MagneticText = ({ text, mouseX, mouseY, className, style, trailingSpace })
    HERO
 ───────────────────────────────────────────── */
 const Hero = () => {
+  const { tagline } = useSiteContent();
   const sectionRef = useRef(null);
   const filterRef  = useRef(null);
   const rafRef     = useRef(null);
@@ -366,7 +369,7 @@ const Hero = () => {
 
         {/* Stroke underline — unchanged */}
         <motion.img
-  src="./Images/Stroke.webp"
+  src="/Images/Stroke.webp"
   alt=""
   className="
     absolute
@@ -391,11 +394,7 @@ const Hero = () => {
         <span className="cabinetMedium text-base lg:text-lg text-project-gray"
           style={{ fontFamily: "Gilroy, sans-serif", fontWeight: 400 }}
         >
-          Where ideas awaken with creativity, we craft designs that inspire,
-          tell stories,{" "}
-          <span className="lg:block" style={{ fontFamily: "Gilroy, sans-serif", fontWeight: 400 }}>
-            and bring visions to life. Let's create something extraordinary together.
-          </span>
+          {tagline || DEFAULT_TAGLINE}
         </span>
       </div>
 

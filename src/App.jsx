@@ -2,6 +2,7 @@ import "./App.css";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 
 // Components
+import RouteSeo from "./seo/Seo";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor1";
@@ -33,6 +34,7 @@ function App() {
       {/* Fluid smoke trail — transparent overlay, behind cursor, above bg */}
       {/*<FluidCursorEffect />/}
       {/* Custom Brush Cursor */}
+      <RouteSeo />
       <CustomCursor />
 
       <Routes>

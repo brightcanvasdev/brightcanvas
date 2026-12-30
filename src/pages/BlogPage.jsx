@@ -3,6 +3,8 @@ import { motion } from "motion/react";
 import { useParams, NavLink } from "react-router";
 import { fetchBlogByRouteName, fetchPublishedBlogs } from "../services/blogService";
 import Footer from "../components/Footer";
+import { applySeo } from "../seo/Seo";
+import { blogMeta, blogPath, stripHtml } from "../seo/site";
 import { ScrollToTop } from "../utils/ScrollToTop";
 
 /* ─────────────────────────────────────────────
@@ -97,12 +99,15 @@ const BlogPage = () => {
 
         if (blog) {
           setBlogData(blog);
+          setError(null);
+          applySeo({ ...blogMeta(blog), path: blogPath(blog), type: "article" });
           // Related = other blogs, max 3
           setRelatedBlogs(
             allBlogs.filter((b) => b.routeName !== routeName).slice(0, 3)
           );
         } else {
           setError("Blog not found");
+          applySeo({ title: "Page not found | Bright Canvas", description: "", path: `/blog/blogPage/${routeName}`, noindex: true });
         }
       } catch (err) {
         console.error(err);
@@ -144,7 +149,7 @@ const BlogPage = () => {
   }
 
   /* ── Estimate reading time ── */
-  const wordCount  = blogData.blogContent?.replace(/<[^>]+>/g, "").split(/\s+/).length || 0;
+  const wordCount  = stripHtml(blogData.blogContent).split(/\s+/).length || 0;
   const readingMin = Math.max(1, Math.ceil(wordCount / 200));
 
   return (
@@ -224,7 +229,7 @@ const BlogPage = () => {
           <div className="rounded-2xl lg:rounded-3xl overflow-hidden">
             <img
               src={blogData.imgLink}
-              alt={blogData.blogTitle}
+              alt={blogData.imgAlt || blogData.blogTitle}
               className="w-full max-h-[520px] object-cover"
             />
           </div>

@@ -1,5 +1,6 @@
 import { collection, query, where, getDocs, orderBy } from "firebase/firestore";
 import { db } from "../firebase/firebase-config";
+import { blogSlug } from "../seo/site";
 
 // Fetch all published blogs for blog listing pages
 export const fetchPublishedBlogs = async () => {
@@ -18,7 +19,7 @@ export const fetchPublishedBlogs = async () => {
         ...data,
         createdAt: data.createdAt?.toDate(),
         // Convert to your existing format for compatibility
-        routeName: generateRouteName(data.blogTitle),
+        routeName: blogSlug(data),
         ImageUrl: data.imgLink,
         title: data.blogTitle,
         date: data.datePosted,
@@ -39,17 +40,6 @@ export const fetchBlogByRouteName = async (routeName) => {
     console.error("Error fetching blog by route name:", error);
     return null;
   }
-};
-
-// Generate route name from blog title (with underscores for readability)
-const generateRouteName = (title) => {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "") // Remove special characters
-    .trim() // Remove leading/trailing spaces
-    .replace(/\s+/g, "_") // Replace spaces with underscores
-    .replace(/_{2,}/g, "_") // Replace multiple underscores with single underscore
-    .replace(/^_+|_+$/g, ""); // Remove leading/trailing underscores
 };
 
 // Convert Firebase blog data to match your BlogContent format

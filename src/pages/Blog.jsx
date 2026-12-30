@@ -111,7 +111,7 @@ const Blog = () => {
             Blogs
           </span>
           <img
-            src="./Images/Title Stroke.webp"
+            src="/Images/Title Stroke.webp"
             alt=""
             className="w-28 lg:w-40 mt-1"
           />

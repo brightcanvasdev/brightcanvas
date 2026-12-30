@@ -1,4 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState } from "react";
+
+// Some browsers and older phones cannot draw 3D. They get a still image.
+let webgl;
+const canDraw3D = () => {
+  if (webgl === undefined) {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      webgl = Boolean(gl);
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      webgl = false;
+    }
+  }
+  return webgl;
+};
+
+const StillImage = () => (
+  <div className="w-full h-full flex items-center justify-center">
+    <img src="/BrightCanvas.webp" alt="" className="max-h-1/2 max-w-1/2 object-contain" />
+  </div>
+);
+
+class VisualBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <StillImage /> : this.props.children;
+  }
+}
 
 /**
  * Wrap any heavy visual (a react-three-fiber <Canvas> icon, a video, etc.)
@@ -36,7 +67,13 @@ export default function LazyVisual({
 
   return (
     <div ref={ref} className={className}>
-      {inView ? children : placeholder}
+      {!canDraw3D() ? (
+        <StillImage />
+      ) : inView ? (
+        <VisualBoundary>{children}</VisualBoundary>
+      ) : (
+        placeholder
+      )}
     </div>
   );
 }

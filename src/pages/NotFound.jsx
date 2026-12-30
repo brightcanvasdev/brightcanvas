@@ -1,9 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavLink } from "react-router";
 import { motion } from "motion/react";
+import { applySeo } from "../seo/Seo";
 import Footer from "../components/Footer";
 
 const NotFound = () => {
+  useEffect(() => {
+    applySeo({ title: "Page not found | Bright Canvas", description: "", path: window.location.pathname, noindex: true });
+  }, []);
+
   return (
     <motion.div
       className="w-full min-h-screen flex flex-col justify-between items-center pt-20 pb-10 lg:pt-32"
