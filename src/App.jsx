@@ -46,8 +46,8 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/tech" element={<Tech />} />
           <Route path="/design" element={<Design />} />
-          <Route path="/blog/blogPage/:routeName" element={<BlogPage />} />
-          <Route path="/work/workPage/:routeName" element={<WorkPage />} />
+          <Route path="/blog/blogpage/:routeName" element={<BlogPage />} />
+          <Route path="/work/workpage/:routeName" element={<WorkPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

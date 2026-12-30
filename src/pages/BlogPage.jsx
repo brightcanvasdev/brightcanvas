@@ -33,7 +33,7 @@ const RelatedCard = ({ blog, index }) => (
     transition={{ duration: 0.6, delay: index * 0.12, ease: "easeOut" }}
     whileHover={{ y: -4, transition: { duration: 0.2 } }}
   >
-    <NavLink to={`/blog/blogPage/${blog.routeName}`} className="block h-full">
+    <NavLink to={`/blog/blogpage/${blog.routeName}`} className="block h-full">
       <div className="bg-zinc-900 rounded-2xl overflow-hidden border border-white/5 hover:border-project-orange/40 transition-all duration-300 h-full flex flex-col">
         <div className="overflow-hidden">
           <img
@@ -107,7 +107,7 @@ const BlogPage = () => {
           );
         } else {
           setError("Blog not found");
-          applySeo({ title: "Page not found | Bright Canvas", description: "", path: `/blog/blogPage/${routeName}`, noindex: true });
+          applySeo({ title: "Page not found | Bright Canvas", description: "", path: `/blog/blogpage/${routeName}`, noindex: true });
         }
       } catch (err) {
         console.error(err);

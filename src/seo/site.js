@@ -102,7 +102,7 @@ export const blogSlug = (blog) => blog.slug || titleSlug(blog);
 export const workSlug = (work) =>
   (work.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-export const blogPath = (blog) => `/blog/blogPage/${blogSlug(blog)}`;
+export const blogPath = (blog) => `/blog/blogpage/${blogSlug(blog)}`;
 
 export const stripHtml = (html) =>
   (html || "")

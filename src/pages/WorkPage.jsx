@@ -27,7 +27,7 @@ const WorkPage = () => {
       const work = await fetchWorkByRouteName(routeName);
       if (work) {
         setWorkData(work);
-        applySeo({ title: `${work.title} | Bright Canvas`, description: shorten(stripHtml(work.description)), path: `/work/workPage/${routeName}` });
+        applySeo({ title: `${work.title} | Bright Canvas`, description: shorten(stripHtml(work.description)), path: `/work/workpage/${routeName}` });
       } else {
         setError("Work project not found");
       }

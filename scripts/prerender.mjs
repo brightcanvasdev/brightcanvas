@@ -105,7 +105,7 @@ const save = async (url, html) => {
 };
 
 const blogLinks = blogs.map((b) => `<li><a style="color:#fff" href="${esc(S.blogPath(b))}">${esc(b.blogTitle)}</a></li>`).join("");
-const workLinks = works.map((w) => `<li><a style="color:#fff" href="/work/workPage/${esc(S.workSlug(w))}">${esc(w.title)}</a></li>`).join("");
+const workLinks = works.map((w) => `<li><a style="color:#fff" href="/work/workpage/${esc(S.workSlug(w))}">${esc(w.title)}</a></li>`).join("");
 const sitemap = [];
 
 for (const [url, info] of Object.entries(S.PAGES)) {
@@ -132,14 +132,14 @@ for (const blog of blogs) {
 }
 // Old title-based addresses still open, and name the new one as canonical.
 for (const blog of blogs) {
-  const url = `/blog/blogPage/${S.titleSlug(blog)}`;
+  const url = `/blog/blogpage/${S.titleSlug(blog)}`;
   if (!S.titleSlug(blog) || seen.has(url)) continue;
   seen.add(url);
   const html = await readFile(path.join(DIST, `${S.blogPath(blog)}.html`), "utf8");
   await save(url, html);
 }
 for (const work of works) {
-  const url = `/work/workPage/${S.workSlug(work)}`;
+  const url = `/work/workpage/${S.workSlug(work)}`;
   if (!S.workSlug(work) || seen.has(url)) continue;
   seen.add(url);
   await save(url, page({ url, title: `${work.title} | ${S.SITE_NAME}`, description: S.shorten(S.stripHtml(work.description)) || S.PAGES["/work"].description, body: `<h1>${esc(work.title)}</h1>${work.description || ""}` }));

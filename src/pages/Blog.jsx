@@ -21,7 +21,7 @@ const BlogCard = ({ blog, index }) => {
     >
       {/* Individual card glow - matches Home Page */}
       
-      <NavLink to={`/blog/blogPage/${slug}`} className="block h-full group">
+      <NavLink to={`/blog/blogpage/${slug}`} className="block h-full group">
         <div
           className="h-full flex flex-col bg-[#151515] rounded-[20px] overflow-hidden
                      hover:drop-shadow-glow

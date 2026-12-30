@@ -6,7 +6,7 @@ const HomeBlogCard = ({ ImageUrl, title, date, routeName }) => {
   const navigate = useNavigate();
 
   return (
-    <NavLink to={`/blog/blogPage/${routeName}`}>
+    <NavLink to={`/blog/blogpage/${routeName}`}>
       <div className="w-85 lg:w-90 flex flex-col bg-[#212121] overflow-hidden rounded-2xl hover:drop-shadow-glow hover:scale-105 transition-all ease-out transition-discrete duration-500">
         <div className="flex-1">
           <img

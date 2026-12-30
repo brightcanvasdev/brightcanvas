@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 
 const WorkCard = ({imgUrl,title,desc,routeName,mediaType = "image",}) => {
   return (
-    <NavLink to={`/work/workPage/${routeName}`}>
+    <NavLink to={`/work/workpage/${routeName}`}>
       <div className=" w-85 lg:min-w-80 flex flex-col bg-[#212121] overflow-hidden rounded-2xl hover:drop-shadow-glow hover:scale-105 transition-all ease-out transition-discrete duration-500">
         <div className="flex-1">
           {mediaType === "video" ? (
