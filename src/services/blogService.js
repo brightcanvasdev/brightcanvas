@@ -1,6 +1,6 @@
 import { collection, query, where, getDocs, orderBy } from "firebase/firestore";
 import { db } from "../firebase/firebase-config";
-import { blogSlug } from "../seo/site";
+import { blogSlug, titleSlug } from "../seo/site";
 
 // Fetch all published blogs for blog listing pages
 export const fetchPublishedBlogs = async () => {
@@ -35,7 +35,10 @@ export const fetchPublishedBlogs = async () => {
 export const fetchBlogByRouteName = async (routeName) => {
   try {
     const blogs = await fetchPublishedBlogs();
-    return blogs.find((blog) => blog.routeName === routeName);
+    return (
+      blogs.find((blog) => blog.routeName === routeName) ||
+      blogs.find((blog) => titleSlug(blog) === routeName)
+    );
   } catch (error) {
     console.error("Error fetching blog by route name:", error);
     return null;

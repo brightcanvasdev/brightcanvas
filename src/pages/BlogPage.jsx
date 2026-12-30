@@ -103,7 +103,7 @@ const BlogPage = () => {
           applySeo({ ...blogMeta(blog), path: blogPath(blog), type: "article" });
           // Related = other blogs, max 3
           setRelatedBlogs(
-            allBlogs.filter((b) => b.routeName !== routeName).slice(0, 3)
+            allBlogs.filter((b) => b.id !== blog?.id).slice(0, 3)
           );
         } else {
           setError("Blog not found");

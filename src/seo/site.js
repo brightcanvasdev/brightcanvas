@@ -88,14 +88,16 @@ export const pageMeta = (path, content) => {
   };
 };
 
-// Old posts have no saved slug: keep the address they already have.
-export const blogSlug = (blog) =>
-  blog.slug ||
+// The website used to build every address from the title. Those links are
+// already shared and indexed, so they must keep working.
+export const titleSlug = (blog) =>
   (blog.blogTitle || "")
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, "")
     .trim()
     .replace(/\s+/g, "_");
+
+export const blogSlug = (blog) => blog.slug || titleSlug(blog);
 
 export const workSlug = (work) =>
   (work.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");

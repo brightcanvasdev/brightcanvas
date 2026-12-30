@@ -130,6 +130,14 @@ for (const blog of blogs) {
   await save(url, page({ url, ...S.blogMeta(blog), type: "article", body, data: [S.blogLd(blog)] }));
   sitemap.push({ url, lastmod: S.toDate(blog.updatedAt) || S.blogDate(blog) });
 }
+// Old title-based addresses still open, and name the new one as canonical.
+for (const blog of blogs) {
+  const url = `/blog/blogPage/${S.titleSlug(blog)}`;
+  if (!S.titleSlug(blog) || seen.has(url)) continue;
+  seen.add(url);
+  const html = await readFile(path.join(DIST, `${S.blogPath(blog)}.html`), "utf8");
+  await save(url, html);
+}
 for (const work of works) {
   const url = `/work/workPage/${S.workSlug(work)}`;
   if (!S.workSlug(work) || seen.has(url)) continue;
