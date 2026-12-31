@@ -180,3 +180,27 @@ export const blogLd = (blog) => {
     ...(modified && { dateModified: modified.toISOString() }),
   };
 };
+
+/* ---- Service pages from the admin panel ---- */
+export const servicePath = (page) => `/services/${page.slug}`;
+export const serviceItems = (option) => (option.items || "").split("\n").map((s) => s.trim()).filter(Boolean);
+export const serviceMeta = (page) => ({
+  title: page.seoTitle || `${page.heading} | ${SITE_NAME}`,
+  description: page.seoDescription || shorten(page.intro || ""),
+});
+export const serviceLd = (page) => {
+  const offers = (page.prices || [])
+    .map((p) => ({ name: p.name, price: (p.price || "").replace(/[^0-9]/g, "") }))
+    .filter((p) => p.price)
+    .map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "INR" }));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: page.heading,
+    description: serviceMeta(page).description,
+    url: `${SITE_URL}${servicePath(page)}`,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    ...(page.area && { areaServed: page.area }),
+    ...(offers.length && { offers }),
+  };
+};
