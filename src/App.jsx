@@ -19,6 +19,7 @@ import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 import Tech from "./pages/Tech";
 import Design from "./pages/Design";
+import ServicePage from "./pages/ServicePage";
 
 /* Layout wrapper — adds NavBar to all public pages */
 const PublicLayout = () => (
@@ -48,6 +49,7 @@ function App() {
           <Route path="/design" element={<Design />} />
           <Route path="/blog/blogpage/:routeName" element={<BlogPage />} />
           <Route path="/work/workpage/:routeName" element={<WorkPage />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -4,7 +4,7 @@ import { db } from "../firebase/firebase-config";
 
 // Text edited on the admin panel's "Site Content" page.
 let request;
-const load = () => {
+export const loadSiteContent = () => {
   request ??= getDoc(doc(db, "siteContent", "site"))
     .then((snap) => (snap.exists() ? snap.data() : {}))
     .catch((error) => {
@@ -18,7 +18,7 @@ export const useSiteContent = () => {
   const [content, setContent] = useState({});
   useEffect(() => {
     let active = true;
-    load().then((data) => active && setContent(data));
+    loadSiteContent().then((data) => active && setContent(data));
     return () => { active = false; };
   }, []);
   return content;

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { PAGES, SITE_URL, DEFAULT_IMAGE, normalisePath, pageMeta } from "./site";
+import { rememberVisit, startAnalytics } from "../services/tracking";
 import { useSiteContent } from "../services/siteContentService";
 
 const setTag = (selector, create, attr, value) => {
@@ -36,6 +37,8 @@ export const applySeo = ({ title, description, path, image, type = "website", no
 const RouteSeo = () => {
   const { pathname } = useLocation();
   const content = useSiteContent();
+  useEffect(() => { rememberVisit(); }, []);
+  useEffect(() => { startAnalytics(content.gaId); }, [content.gaId]);
   useEffect(() => {
     const path = normalisePath(pathname);
     if (PAGES[path]) applySeo({ ...pageMeta(path, content), path });
