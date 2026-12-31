@@ -1,3 +1,13 @@
-# Lets the admin panel's SEO Health page read these public pages.
 /*
+  # Lets the admin panel's SEO Health page read these public pages
   Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+# These file names change whenever their content does
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/design/*
+  Cache-Control: public, max-age=604800

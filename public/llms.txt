@@ -9,6 +9,8 @@ https://brightcanvas.in
 
 Bright Canvas builds modern digital experiences and intelligent automation solutions for businesses. We combine creativity, technology, and artificial intelligence to help organizations improve efficiency, generate leads, strengthen their brand, and accelerate digital growth.
 
+Graphic design, website design and development for businesses in Gurgaon, Delhi NCR and wherever the internet reaches.
+
 ## Core Services
 
 - AI Automation
@@ -35,31 +37,22 @@ Bright Canvas builds modern digital experiences and intelligent automation solut
 
 ## Important Pages
 
-Home
-https://brightcanvas.in/
-
-About
-https://brightcanvas.in/about
-
-Technology
-https://brightcanvas.in/tech
-
-Design
-https://brightcanvas.in/design
-
-Blog
-https://brightcanvas.in/blog
-
-Contact
-https://brightcanvas.in/contact
+- [Home](https://brightcanvas.in/)
+- [About](https://brightcanvas.in/about)
+- [Tech](https://brightcanvas.in/tech)
+- [Design](https://brightcanvas.in/design)
+- [Blog](https://brightcanvas.in/blog)
+- [Contact](https://brightcanvas.in/contact)
 
 ## Contact
+
+Email: info@brightcanvas.in
+WhatsApp: +91 96600 40051
 
 Website:
 https://brightcanvas.in
 
-Contact Page:
-https://brightcanvas.in/contact
+Contact page: https://brightcanvas.in/contact
 
 ## License
 
