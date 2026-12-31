@@ -1,78 +1,55 @@
 // Shared by the website and by scripts/prerender.mjs, so both always agree.
 export const SITE_URL = "https://brightcanvas.in";
 export const SITE_NAME = "Bright Canvas";
-export const DEFAULT_IMAGE = `${SITE_URL}/BrightCanvas.webp`;
+export const DEFAULT_IMAGE = `${SITE_URL}/share.jpg`;
 export const SOCIAL_LINKS = [
   "https://www.linkedin.com/company/brightcanvas-in/",
   "https://www.instagram.com/brightcanvas.in",
 ];
 
+const LINE =
+  "Graphic design, website design and development for businesses in Gurgaon, Delhi NCR and wherever the internet reaches";
+
 // Defaults. The admin panel's "Site Content" page can override title,
-// description and the homepage tagline without a code change.
+// description and the homepage line without a code change.
 export const PAGES = {
   "/": {
-    title: "Bright Canvas | Website Design, Branding & Ad Creatives",
-    description:
-      "Bright Canvas designs websites, branding and ad creatives for growing businesses in India, with CRM and automation support when you need it.",
-    heading: "Ideas That Sell",
-    text: [],
+    title: "Graphic & Website Design, Gurgaon & NCR | Bright Canvas",
+    description: `${LINE}.`,
   },
   "/about": {
-    title: "About Bright Canvas | Branding & Web Design Studio",
+    title: "About Us | Bright Canvas, Design Agency in Delhi NCR",
     description:
-      "Bright Canvas is a branding and web design studio blending strategy, design, digital storytelling and technology for startups and growing companies.",
-    heading: "About Bright Canvas",
-    text: [
-      "At Bright Canvas, we don’t just build brands, we paint them into existence. Every company has a story, a vision, and a spark waiting to ignite.",
-      "Our palette? Strategy, design, digital storytelling, and technology.",
-    ],
+      "Bright Canvas is a design and technology agency in Delhi NCR. We blend strategy, graphic design, storytelling and code into brands people remember.",
   },
   "/design": {
-    title: "Graphic Design & Ad Creatives | Bright Canvas",
+    title: "Graphic Design Portfolio | Bright Canvas",
     description:
-      "Graphic design, branding and social media creatives by Bright Canvas. See our design work and tell us about your project.",
-    heading: "Let’s paint it bright. Let’s build it right.",
-    text: [
-      "At Bright Canvas, we believe that every brand holds a story worth painting. It just needs the right canvas, and the right hands.",
-    ],
+      "Posters, social media posts, invitations and ad campaigns designed by Bright Canvas for businesses in Gurgaon, Delhi NCR and beyond.",
   },
   "/tech": {
-    title: "AI Automation, CRM Integration & SEO | Bright Canvas",
+    title: "Website Development, SEO & AI Automation | Bright Canvas",
     description:
-      "AI automation, lead generation systems, SEO, CRM integration and AI calling agents built by Bright Canvas for growing businesses.",
-    heading: "AI Intelligent Systems Division",
-    text: [
-      "AI automation, AI lead generation, SEO, CRM integration and AI calling agents.",
-      "We automate your internal workflows using tools like n8n, Zapier and custom APIs, and connect your CRM with your marketing and sales tools.",
-    ],
+      "Website design and development, SEO, CRM integration, lead generation and AI automation for businesses in Gurgaon and Delhi NCR.",
   },
   "/blog": {
-    title: "Blog | Branding, Design & AI Tips from Bright Canvas",
+    title: "Blog | Design, Branding & Website Tips by Bright Canvas",
     description:
-      "Practical articles on branding, design, websites and AI tools for small businesses, from the Bright Canvas team.",
-    heading: "Blogs",
-    text: [],
+      "Plain-language advice on logos, branding, websites and AI tools for small businesses, from the team at Bright Canvas.",
   },
   "/contact": {
-    title: "Contact Bright Canvas | Start Your Project",
+    title: "Contact Bright Canvas | Design & Websites, Delhi NCR",
     description:
-      "Tell Bright Canvas about your website, branding or ad creative project. Send us a message or email info@brightcanvas.in.",
-    heading: "Let’s Start Something Meaningful",
-    text: ["Tell us where you are and where you want to go. Email info@brightcanvas.in."],
-  },
-  "/work": {
-    title: "Our Services & Work | Bright Canvas",
-    description:
-      "Branding, tech, content, growth and data solutions from Bright Canvas.",
-    heading: "Our Work",
-    text: [
-      "Crafting impactful designs, engaging videos, and unique branding solutions that bring ideas to life.",
-    ],
+      "Start a graphic design, branding or website project with Bright Canvas. Email info@brightcanvas.in or WhatsApp +91 96600 40051.",
   },
 };
 
-export const DEFAULT_TAGLINE =
-  "Where ideas awaken with creativity, we craft designs that inspire, tell stories, and bring visions to life. Let's create something extraordinary together.";
+// The homepage line can be changed in the admin panel. Text saved for the old
+// "Ideas That Sell" design is ignored, so it cannot replace the new line.
+export const homeLine = (content) => {
+  const own = (content?.tagline || "").trim();
+  return !own || own.startsWith("Where ideas awaken") ? LINE : own.replace(/\.$/, "");
+};
 
 export const normalisePath = (path) =>
   (path || "/").toLowerCase().replace(/\/+$/, "") || "/";
@@ -98,9 +75,6 @@ export const titleSlug = (blog) =>
     .replace(/\s+/g, "_");
 
 export const blogSlug = (blog) => blog.slug || titleSlug(blog);
-
-export const workSlug = (work) =>
-  (work.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export const blogPath = (blog) => `/blog/blogpage/${blogSlug(blog)}`;
 
@@ -151,13 +125,14 @@ export const organizationLd = (content) => {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    logo: DEFAULT_IMAGE,
+    logo: `${SITE_URL}/favicon.png`,
     image: DEFAULT_IMAGE,
     description: PAGES["/"].description,
     email: "info@brightcanvas.in",
     sameAs: SOCIAL_LINKS,
     ...(b.legalName && { legalName: b.legalName }),
-    ...(b.phone && { telephone: b.phone }),
+    telephone: b.phone || "+91 96600 40051",
+    areaServed: ["Gurgaon", "Noida", "Greater Noida", "Delhi"],
     ...(b.gstin && { taxID: b.gstin }),
     ...(b.address && { address: b.address }),
   };

@@ -1,5 +1,4 @@
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { db } from "../firebase/firebase-config";
+import { firestore } from "./firestore";
 import { loadSiteContent } from "./siteContentService";
 
 const isLive = () => /(^|\.)brightcanvas\.in$/.test(window.location.hostname);
@@ -38,25 +37,32 @@ export const rememberVisit = () => {
   return visit;
 };
 
-// Saves a copy for the admin panel. Never blocks the normal form for long.
-export const saveEnquiry = async (fields) => {
+const FORM_SERVICE = "https://getform.io/f/aroyywob";
+const within = (job, ms) => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
+const quiet = (name, job) => job.then(() => true, (error) => { console.warn(`${name}:`, error.message); return false; });
+
+// Sends one enquiry everywhere it is needed: the admin panel's Enquiries page,
+// the email alert to info@brightcanvas.in, and the form service as a backup.
+// Resolves true once at least one of them has confirmed it.
+export const sendEnquiry = async (fields) => {
   const cut = (key, max) => String(fields.get(key) || "").trim().slice(0, max);
   const { source, landingPage } = rememberVisit();
   const details = {
     name: cut("name", 200), email: cut("email", 200), url: cut("url", 500), message: cut("message", 5000),
     source, landingPage,
   };
-  const saved = addDoc(collection(db, "enquiries"), {
-    ...details, status: "new", createdAt: serverTimestamp(),
-  }).catch((error) => console.warn("Enquiry copy not saved:", error.message));
-  // Emails the team. keepalive lets it finish after the page moves on.
-  const alerted = loadSiteContent().then(({ alertUrl }) =>
+  const saved = quiet("Enquiry not saved to the panel", within(
+    firestore().then(({ addDoc, collection, serverTimestamp, db }) =>
+      addDoc(collection(db, "enquiries"), { ...details, status: "new", createdAt: serverTimestamp() })), 10000));
+  const posted = quiet("Form service", within(
+    fetch(FORM_SERVICE, { method: "POST", body: fields, headers: { Accept: "application/json" } })
+      .then((r) => { if (!r.ok) throw new Error(`answered ${r.status}`); }), 10000));
+  // Google does not let the browser read this answer, so it cannot count as proof.
+  loadSiteContent().then(({ alertUrl }) =>
     isLive() && /^https:\/\/script\.google\.com\//.test(alertUrl || "") &&
     fetch(alertUrl, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(details) })
   ).catch((error) => console.warn("Enquiry alert not sent:", error.message));
-  const counted = new Promise((resolve) => {
-    if (!window.gtag) return resolve();
-    window.gtag("event", "generate_lead", { event_callback: resolve });
-  });
-  await Promise.race([Promise.all([saved, counted, alerted]), new Promise((r) => setTimeout(r, 2500))]);
+  const ok = (await Promise.all([saved, posted])).some(Boolean);
+  if (ok) window.gtag?.("event", "generate_lead");
+  return ok;
 };

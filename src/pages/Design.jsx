@@ -1,42 +1,13 @@
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ScrollToTop } from "../utils/ScrollToTop";
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
+import { MotionConfig, motion } from "motion/react";
 import HangingBulb from "../components/HangingBulb";
-import Footer from "../components/Footer";
-import Form from "../components/Form";
+import { ContactForm } from "../site/Contact";
+import { work as initialImages } from "../lib/work";
+import logo from "../assets/brand/logo-white.webp";
+import { useScreen } from "../site/Bits";
 
-/* ─────────────────────────────────────────────
-    IMAGES — GitHub DesignPageAssets
-───────────────────────────────────────────── */
-const BASE =
-  "https://raw.githubusercontent.com/brightcanvasdev/imagehosting/main/DesignPageAssets";
-
-const initialImages = [
-  { id: "1", src: `${BASE}/1.webp`, alt: "Design Work 1" },
-  { id: "2", src: `${BASE}/2.webp`, alt: "Design Work 2" },
-  { id: "3", src: `${BASE}/3.webp`, alt: "Design Work 3" },
-  { id: "4", src: `${BASE}/4.webp`, alt: "Design Work 4" },
-  { id: "5", src: `${BASE}/5.webp`, alt: "Design Work 5" },
-  { id: "6", src: `${BASE}/6.webp`, alt: "Design Work 6" },
-  { id: "Aspiro", src: `${BASE}/Aspiro.webp`, alt: "Aspiro" },
-  { id: "FlashDeal", src: `${BASE}/FlashDealBanner.webp`, alt: "Flash Deal Banner" },
-  { id: "FoodDay", src: `${BASE}/FoodDay.webp`, alt: "Food Day" },
-  { id: "GLASS", src: `${BASE}/GLASS.webp`, alt: "Glass" },
-  { id: "Investo", src: `${BASE}/Investo.webp`, alt: "Investo" },
-  { id: "Lakme", src: `${BASE}/Lakme.webp`, alt: "Lakme" },
-  { id: "Philips", src: `${BASE}/Philips.webp`, alt: "Philips" },
-  { id: "Sub", src: `${BASE}/Sub.webp`, alt: "Sub" },
-  { id: "c4", src: `${BASE}/c4.webp`, alt: "Creative 4" },
-  { id: "c6", src: `${BASE}/c6.webp`, alt: "Creative 6" },
-  { id: "e2", src: `${BASE}/e2.webp`, alt: "Editorial 2" },
-  { id: "goldPlus", src: `${BASE}/goldPlus.webp`, alt: "Gold Plus" },
-  { id: "holly", src: `${BASE}/holly.webp`, alt: "Holly" },
-  { id: "hollyFAMILY", src: `${BASE}/hollyFAMILY.webp`, alt: "Holly Family" },
-  { id: "nature", src: `${BASE}/nature.webp`, alt: "Nature" },
-  { id: "redChilli", src: `${BASE}/redChilli.webp`, alt: "Red Chilli" },
-  { id: "volumeDown", src: `${BASE}/volumeDown.webp`, alt: "Volume Down" },
-];
-
+const LAST = "c4"; // closes the wall on phones too, so the lamp has something to hang behind
+const onResize = (tell) => { addEventListener("resize", tell); return () => removeEventListener("resize", tell); };
 
 /* ─────────────────────────────────────────────
     CURATED CANVAS LAYOUT — pixel-based positions
@@ -83,11 +54,13 @@ const canvasLayout = [
     CANVAS IMAGE
 ───────────────────────────────────────────── */
 const CanvasImage = ({ img, layout, index, onOpen }) => {
+  // On a touch screen a drag must scroll the page, so only a mouse can move the artwork.
+  const movable = useScreen("(hover:hover) and (pointer:fine)");
   const [isDragging, setIsDragging] = useState(false);
   const [zIndex, setZIndex] = useState(1);
   return (
     <motion.div
-      drag
+      drag={movable}
       dragMomentum={false}
       dragElastic={0.06}
       onDragStart={() => {
@@ -96,7 +69,11 @@ const CanvasImage = ({ img, layout, index, onOpen }) => {
       }}
       onDragEnd={() => setTimeout(() => setIsDragging(false), 80)}
       onClick={() => { if (!isDragging) onOpen(img); }}
-      className="absolute cursor-grab active:cursor-grabbing select-none group"
+      role="button"
+      tabIndex={0}
+      aria-label={`Open: ${img.alt}${movable ? ". Drag to move." : ""}`}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(img); } }}
+      className={`absolute select-none group ${movable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
       style={{
         left: layout.left,
         top: layout.top,
@@ -115,13 +92,17 @@ const CanvasImage = ({ img, layout, index, onOpen }) => {
       whileDrag={{
         scale: 1.08,
         rotate: 0,
-        filter: "drop-shadow(0 20px 48px rgba(233,94,30,0.5))",
+        filter: "drop-shadow(0 20px 48px rgba(232,87,30,0.5))",
       }}
       whileHover={{ scale: 1.05, zIndex: 10 }}
     >
       <img
         src={img.src}
-        alt={img.alt}
+        srcSet={img.small ? `${img.small} 480w, ${img.src} ${img.w}w` : undefined}
+        sizes={`${layout.w}px`}
+        alt=""
+        width={img.w}
+        height={img.h}
         loading="lazy"
         draggable={false}
         className="w-full h-auto block pointer-events-none"
@@ -130,7 +111,7 @@ const CanvasImage = ({ img, layout, index, onOpen }) => {
         className="absolute inset-0 opacity-0 group-hover:opacity-100
                    transition-opacity duration-300 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(233,94,30,0.2) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at center, rgba(232,87,30,0.2) 0%, transparent 70%)",
           transform: "scale(1.25)",
         }}
       />
@@ -149,89 +130,57 @@ const heroLines = [
 /* ─────────────────────────────────────────────
     LIGHTBOX
 ───────────────────────────────────────────── */
-//const Lightbox = ({ image, onClose }) => {
-  const Lightbox = ({ image, onClose, onPrev, onNext }) => {
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+const Lightbox = ({ image, onClose, onPrev, onNext }) => {
+  const closeBtn = useRef(null), box = useRef(null);
+  const open = !!image;
   useEffect(() => {
-    if (!image) return;
-    //const handler = (e) => e.key === "Escape" && onClose();
+    if (!open) return;
+    const from = document.activeElement;
+    closeBtn.current?.focus();
+    const bar = innerWidth - document.documentElement.clientWidth; // stop the page jumping as its scrollbar goes
+    Object.assign(document.body.style, { overflow: "hidden", paddingRight: `${bar}px` });
+    return () => { Object.assign(document.body.style, { overflow: "", paddingRight: "" }); from?.focus?.(); };
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
     const handler = (e) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onPrev();
       if (e.key === "ArrowRight") onNext();
+      if (e.key === "Tab") { // keep keyboard focus inside while the artwork is open
+        const b = [...box.current.querySelectorAll("button")], i = b.indexOf(document.activeElement);
+        e.preventDefault();
+        b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+      }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  //}, [image, onClose]);
-  }, [image, onClose, onPrev, onNext]);
-
+  }, [open, onClose, onPrev, onNext]);
+  if (!image) return null;
   return (
-    <AnimatePresence>
-      {image && (
-        <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/92 backdrop-blur-md p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
-          onClick={onClose}
-        >
-          <motion.div
-            className="relative max-w-4xl w-full"
-            initial={{ scale: 0.88, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.88, opacity: 0, y: 20 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={image.src}
-              alt={image.alt}
-              className="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl"
-            />
-            <button
-              onClick={(e) => { e.stopPropagation(); onPrev(); }}
-              className="absolute top-1/2 -left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
-              aria-label="Previous image"
-            >
-              ‹
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); onNext(); }}
-              className="absolute top-1/2 -right-5 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
-              aria-label="Next image"
-            >
-              ›
-            </button>
-            <button
-              onClick={onClose}
-              className="absolute -top-5 -right-5 w-11 h-11 rounded-full bg-zinc-800 hover:bg-project-orange border border-white/10 flex items-center justify-center text-white text-lg transition-all duration-200"
-              aria-label="Close lightbox"
-            >
-              ✕
-            </button>
-            <p className="text-center text-white/40 text-xs cabinetRegular mt-3 tracking-wider">
-              {image.alt} · ESC to close
-            </p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className="lb" ref={box} role="dialog" aria-modal="true" aria-label={image.alt} onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <img src={image.src} alt={image.alt} width={image.w} height={image.h} />
+      <nav aria-label="Artwork">
+        <button onClick={onPrev} aria-label="Previous artwork"><Icon d="M15 5l-7 7 7 7" /></button>
+        <p>{image.alt}</p>
+        <button onClick={onNext} aria-label="Next artwork"><Icon d="M9 5l7 7-7 7" /></button>
+      </nav>
+      <button className="x" ref={closeBtn} onClick={onClose} aria-label="Close"><Icon d="M6 6l12 12M18 6 6 18" /></button>
+    </div>
   );
 };
-
 
 /* ─────────────────────────────────────────────
     MAIN PAGE
 ───────────────────────────────────────────── */
 const Design = () => {
-  ScrollToTop();
   const [images] = useState(initialImages);
-  //const [lightboxImg, setLightboxImg] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const CANVAS_W = 1450;
-  // const CANVAS_H = 3065;
-
   const IMAGE_HEIGHTS = {
     374: 374,
     341: 341,
@@ -255,33 +204,11 @@ const Design = () => {
       })
     ) + 10;
 
-  const [scale, setScale] = useState(() =>
-    typeof window !== "undefined"
-      ? window.innerWidth < 768
-        ? window.innerWidth / 1400
-        : Math.min(window.innerWidth / CANVAS_W, 1)
-      : 1
-  );
-  useEffect(() => {
-    const onResize = () => {
-      const vw = window.innerWidth;
+  // Phones get a simple two-column wall; from 768px up, the draggable canvas.
+  const vw = useSyncExternalStore(onResize, () => document.documentElement.clientWidth, () => 1440);
+  const phone = vw < 768;
+  const scale = Math.min(vw / CANVAS_W, 1);
 
-      if (vw <= 768) {
-        setScale(vw / 1400);
-      } else if (vw <= 1024) {
-        setScale(vw / 1600);
-      } else if (vw <= 1366) {
-        setScale(vw / 1450);
-      } else {
-        setScale(Math.min(vw / 1200, 1));
-      }
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  //const openLightbox = useCallback((img) => setLightboxImg(img), []);
-  //const closeLightbox = useCallback(() => setLightboxImg(null), []);
   const openLightbox = useCallback(
     (img) => {
       const idx = images.findIndex((i) => i.id === img.id);
@@ -298,23 +225,18 @@ const Design = () => {
   }, [images.length]);
   const lightboxImg = lightboxIndex !== null ? images[lightboxIndex] : null;
   return (
-    <motion.div
-      className="w-full min-h-screen bg-black text-white overflow-x-hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.7 }}
-    >
+    <MotionConfig reducedMotion="user">
+    <div className="w-full min-h-screen dark overflow-x-clip">
 
       {/* ══════════════════════════════════════
           HERO — Dynamic Line Scaling for Screen-wide Fit
           ══════════════════════════════════════ */}
-      <section className="relative w-full min-h-[58vh] md:min-h-[70vh] lg:min-h-screen pt-[95px] sm:pt-[110px] lg:pt-[110px] overflow-x-hidden overflow-y-hidden flex flex-col justify-start">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(233,94,30,0.05)_0%,transparent_55%)] pointer-events-none" />
+      <section className="relative w-full min-h-[58vh] md:min-h-[70vh] lg:min-h-screen pt-[104px] lg:pt-[112px] overflow-x-hidden overflow-y-hidden flex flex-col justify-start">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(232,87,30,0.05)_0%,transparent_55%)] pointer-events-none" />
 
         {/* Text container configured to stretch perfectly edge-to-edge */}
         <div className="relative z-10 w-full flex flex-col justify-center pl-3 pr-5 select-none overflow-hidden">
-          <div className="flex flex-col tracking-tighter">
+          <div className="flex flex-col tracking-tighter pt-[1.5vw]" aria-hidden="true">
             {heroLines.map((line, i) => (
               <motion.div
                 key={i}
@@ -354,23 +276,12 @@ const Design = () => {
             ))}
           </div>
 
-          {/* Tagline positioning */}
-          <motion.p
-            className="text-project-gray text-[12px] sm:text-[14px] md:text-[18px] lg:text-[22px] px-1 md:px-0 md:ml-[12px] mt-3 md:mt-6 mb-1 md:mb-2"
-            style={{
-              fontFamily: "Gilroy",
-              width: "100%",
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.75, ease: "easeOut" }}
-          >
-            At Bright Canvas, we believe that every brand holds a story worth
-            painting{" "}
-            <span className="cabinetBold text-white">
-              it just needs the right canvas, and the right hands.
-            </span>
-          </motion.p>
+          <motion.div className="px-1 md:ml-[12px] mt-8" initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}>
+            <h1 className="h2">Graphic design, posters and campaigns</h1>
+            <p className="lead" style={{ marginTop: 8 }}>
+              At Bright Canvas, we believe that every brand holds a story worth painting. It just needs the right canvas, and the right hands.
+            </p>
+          </motion.div>
         </div>
 
         {/* Scroll indicator */}
@@ -380,7 +291,7 @@ const Design = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.8 }}
         >
-          <span className="text-white/25 text-[10px] cabinetRegular tracking-[0.2em] uppercase">
+          <span className="text-project-gray text-sm font-bold">
             Scroll
           </span>
           <motion.div
@@ -394,115 +305,54 @@ const Design = () => {
       {/* ══════════════════════════════════════
           FREEFORM CANVAS GALLERY
           ══════════════════════════════════════ */}
-      <section className="w-full bg-black pt-0 pb-0 md:pt-2 md:pb-0 overflow-hidden">
+      {/* sits above the next section, so the lamp cord comes out from behind the artwork */}
+      <section className="relative z-[1] w-full pt-0 pb-0 md:pt-2 md:pb-0 overflow-hidden">
 
-        {/* ── Desktop canvas (md+) ── */}
-        <div
-          className="block mx-auto overflow-visible"
-          style={{
-            width: CANVAS_W * scale,   /* visible width after scaling  */
-            height: CANVAS_H * scale,   /* visible height after scaling */
-          }}
-        >
-          {/* Inner canvas: scaled from top-left */}
-          {/* <div
-            className="relative"
-            style={{
-              width:           CANVAS_W,
-              height:          CANVAS_H,
-              transform:       `scale(${scale})`,
-              transformOrigin: "top left",
-              border: "3px solid blue",
-            }}
-          > */}
-
-          <div
-            className="relative"
-            style={{
-              width: CANVAS_W,
-              height: CANVAS_H,
-              transform: `scale(${scale})`,
-              transformOrigin: "top left",
-            }}
-          >
-
-            {images.map((img, index) => {
-              const layout = canvasLayout.find((l) => l.id === img.id)
-                ?? canvasLayout[index % canvasLayout.length];
-              return (
-                <CanvasImage
-                  key={img.id}
-                  img={img}
-                  layout={layout}
-                  index={index}
-                  onOpen={openLightbox}
-                />
-              );
-            })}
-          </div>  {/* end inner canvas */}
-      </div>  {/* end scaled wrapper */}
-
-      {/* ── Mobile fallback (< md): simple flex-wrap of bare images ── */}
-
+        {phone ? (
+          [images.filter((i) => i.id !== LAST), images.filter((i) => i.id === LAST)].map((group, n) => (
+            <div key={n} className={n ? "dg one" : "dg"}>
+              {group.map((img) => (
+                <button key={img.id} onClick={() => openLightbox(img)} aria-label={`Open: ${img.alt}`}>
+                  <img src={img.src} srcSet={img.small ? `${img.small} 480w, ${img.src} ${img.w}w` : undefined} sizes={n ? "92vw" : "45vw"} alt="" width={img.w} height={img.h} loading="lazy" />
+                </button>
+              ))}
+            </div>
+          ))
+        ) : (
+          <div className="mx-auto overflow-visible" style={{ width: CANVAS_W * scale, height: CANVAS_H * scale }}>
+            <div className="relative" style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+              {images.map((img, index) => (
+                <CanvasImage key={img.id} img={img} layout={canvasLayout.find((l) => l.id === img.id)} index={index} onOpen={openLightbox} />
+              ))}
+            </div>
+          </div>
+        )}
     </section>
  
       {/* ══════════════════════════════════════
           CONTACT / CONNECT SECTION
           ══════════════════════════════════════ */}
-  <section className="relative w-full bg-black flex flex-col items-center px-4 sm:px-6 lg:px-20 pt-0 pb-0 overflow-hidden">
+  <section className="relative z-0 w-full flex flex-col items-center pt-0 pb-0">
 
     {/* ── Hanging light bulb ── */}
     <HangingBulb />
 
     {/* ── Logo + tagline ── */}
-    <motion.div
-      className="flex flex-col items-center gap-4 mb-8 lg:mb-12 z-10"
-      style={{ marginTop: "0", paddingTop: "clamp(80px, 15vw, 200px)" }}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: 0.1 }}
-    >
-      <img
-        src="https://raw.githubusercontent.com/brightcanvasdev/imagehosting/refs/heads/main/MainAssets/Bright_Canvas_logo.webp"
-        alt="Bright Canvas"
-        className="h-14 sm:h-20 lg:h-32"
-      />
-      <p className="cabinetRegular text-white/80 text-sm sm:text-base lg:text-lg text-center max-w-lg leading-relaxed mt-2 px-4">
-        Because your brand deserves more than visibility.
-        <br />
-        It deserves to be{" "}
-        <span className="cabinetBold text-white">
-          felt, remembered, and chosen.
-        </span>
+    <div className="wrap relative z-[1] flex flex-col items-center gap-4 mb-8 lg:mb-12 text-center">
+      <img src={logo} alt="Bright Canvas" width="660" height="317" className="h-20 lg:h-28 w-auto" />
+      <p className="lead">
+        Because your brand deserves more than visibility. <br className="hidden md:block" />It deserves to be <strong style={{ color: "#fff" }}>felt, remembered, and chosen.</strong>
       </p>
-    </motion.div>
-
-    {/* ── Contact form card ── */}
-    <motion.div
-      className="w-full flex justify-center z-10 mb-16 lg:mb-24"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-    >
-      <Form />
-    </motion.div>
+    </div>
+    <div className="wrap relative z-[1] design-form" style={{ paddingBottom: "var(--sec)" }}>
+      <h2 className="h2 text-center" style={{ marginBottom: 32 }}>Tell us about your design project</h2>
+      <ContactForm />
+    </div>
   </section>
 
-  {/* ══════════════════════════════════════
-          FOOTER
-          ══════════════════════════════════════ */}
-  <div className="w-full bg-black flex justify-center py-10 px-6">
-    <Footer />
-  </div>
-
-  {/* ══════════════════════════════════════
-          LIGHTBOX
-          ══════════════════════════════════════ */}
-  {/*<Lightbox image={lightboxImg} onClose={closeLightbox} />*/}
   <Lightbox image={lightboxImg} onClose={closeLightbox} onPrev={showPrev} onNext={showNext} />
-    </motion.div >
+    </div>
+    </MotionConfig>
   );
 };
 

@@ -1,225 +1,125 @@
-import { useEffect, useRef } from "react";
-import bulbImage from "../assets/Bulb.png";
+import { useLayoutEffect, useRef } from "react";
+import lit from "../assets/brand/hanging-bulb.webp";
+import unlit from "../assets/brand/hanging-bulb-off.webp";
 
 /**
- * HangingBulb
+ * A small bulb that drops out from behind the last artwork on a loose cord.
+ * The cord is hooked well above this section, and the artwork covers the hook.
  *
- * SVG pendulum, animated via CSS transform (not the SVG `transform`
- * attribute) so the rotation runs on the GPU compositor instead of
- * forcing a main-thread repaint every frame:
- *   groupRef.current.style.transform = `rotate(${theta}deg)`
- * The cone + bulb are both inside the same transformed <g>, pivoting
- * around (400, 0) via transformOrigin, so the beam swings with the
- * bulb.
- *
- * viewBox is kept SHORT (0 0 800 340) so the SVG only takes up the
- * bulb + upper cone area. The logo/tagline below overlap the cone via
- * negative margin-top applied in the parent (Design.jsx).
- *
- * Physics: theta(t) = 28 * exp(-0.03 * t) * cos(2.2 * t)
- * Damping coefficient: 0.03 (4x slower decay than original 0.12)
- * Triggered once by IntersectionObserver (threshold 0.2).
+ * Real forces, stepped 240 times a second:
+ *  - gravity pulls the socket down, so it speeds up as it falls
+ *  - the cord only pulls when it is stretched, like a stiff spring. That makes
+ *    the jerk and the small hops when it catches the bulb
+ *  - it is let go slightly off centre, so gravity turns the fall into a swing
+ *  - air drag slowly takes the energy out until it hangs still
+ *  - the heavy glass follows the cord's angle with a little lag
+ * The bulb flickers on when the cord snaps tight. Touch it to push it.
  */
+const GRAVITY = 2600;      // px/s²
+const CORD_STIFF = 950;    // pull per px of stretch
+const CORD_DAMP = 24;      // energy lost in the jerk
+const AIR = 0.45;          // drag
+const TWIST_STIFF = 260;   // glass lining up with the cord
+const TWIST_DAMP = 14;
+const STEP = 1 / 240;
+
 export default function HangingBulb() {
-  const wrapRef  = useRef(null);
-  const groupRef = useRef(null);
-  const rafRef   = useRef(null);
-  const startRef = useRef(null);
-  const firedRef = useRef(false);
-  const dropStartRef = useRef(null);
-  const dropCompleteRef = useRef(false);
+  const wrap = useRef(null), cord = useRef(null), body = useRef(null), on = useRef(null), beam = useRef(null), hit = useRef(null);
 
-  useEffect(() => {
-    const startAnimation = () => {
-      if (firedRef.current) return;
-      firedRef.current = true;
+  // Layout effect: it stops before the page is removed, so nothing draws on a page that is gone.
+  useLayoutEffect(() => {
+    const el = wrap.current, still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let W, L, size, ax, raf = 0, prev = 0, acc = 0, time = 0, started = false, taut = -1, awake = 0;
+    let ay = 0;
+    const s = { x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 };
 
-      // Drop animation parameters
-      const DROP_DURATION = 1200; // milliseconds (1.2 seconds)
-      const DROP_DISTANCE = 220; // pixels to drop from above
-      const SETTLE_FACTOR = 0.08; // slight bounce/settle at end
-
-      const animate = (timestamp) => {
-        if (!dropStartRef.current) dropStartRef.current = timestamp;
-        const elapsed = timestamp - dropStartRef.current;
-
-        if (!dropCompleteRef.current) {
-          // DROP PHASE: Bulb falls from above
-          if (elapsed < DROP_DURATION) {
-            // Easing function: ease-out quad with slight settle
-            let progress = elapsed / DROP_DURATION;
-            const eased = 1 - Math.pow(1 - progress, 2);
-            
-            // Add slight overshoot and settle at the end
-            let yOffset;
-            if (progress < 0.85) {
-              yOffset = -DROP_DISTANCE * (1 - eased);
-            } else {
-              // Settle phase: slight bounce back
-              const settleProgress = (progress - 0.85) / 0.15;
-              const overshoot = DROP_DISTANCE * SETTLE_FACTOR * Math.sin(settleProgress * Math.PI);
-              yOffset = -overshoot;
-            }
-
-            if (groupRef.current) {
-              groupRef.current.style.transform = `translate(0px, ${yOffset}px)`;
-            }
-
-            rafRef.current = requestAnimationFrame(animate);
-          } else {
-            // Drop complete, start pendulum
-            dropCompleteRef.current = true;
-            startRef.current = timestamp;
-            rafRef.current = requestAnimationFrame(animate);
-          }
-        } else {
-          // PENDULUM PHASE: Existing physics-based swing
-          const t = (timestamp - startRef.current) / 1000;
-          const theta = 28 * Math.exp(-0.03 * t) * Math.cos(2.2 * t);
-
-          if (groupRef.current) {
-            groupRef.current.style.transform = `rotate(${theta}deg)`;
-          }
-
-          if (Math.abs(theta) > 0.05) {
-            rafRef.current = requestAnimationFrame(animate);
-          } else {
-            if (groupRef.current) {
-              groupRef.current.style.transform = "rotate(0deg)";
-            }
-          }
-        }
-      };
-
-      rafRef.current = requestAnimationFrame(animate);
+    const measure = () => {
+      const old = ax;
+      W = el.clientWidth; ax = W / 2;
+      const wide = W >= 768;
+      size = wide ? 92 : 78;      // bulb height
+      ay = wide ? -190 : -150;    // the hook, hidden behind the artwork
+      L = -ay + (wide ? 92 : 76); // cord length: hidden part + the part you see
+      if (old !== undefined) s.x += ax - old;
+      const w = (size * 316) / 618;
+      for (const n of body.current.querySelectorAll("image")) { n.setAttribute("x", -w / 2); n.setAttribute("width", w); n.setAttribute("height", size); }
+      // a wide 90 degree cone that reaches the end of the section
+      const top = size * 0.72, long = el.parentElement.offsetHeight;
+      beam.current.setAttribute("points", `0,${top} ${long},${top + long} ${-long},${top + long}`);
+      hit.current.setAttribute("cy", size * 0.72); hit.current.setAttribute("r", 28);
     };
-
-    const observer = new IntersectionObserver(
-      (entries) => { 
-        entries.forEach((e) => { 
-          if (e.isIntersecting) {
-            startAnimation();
-          }
-        }); 
-      },
-      { threshold: 0.2 }
-    );
-
-    if (wrapRef.current) observer.observe(wrapRef.current);
-
-    return () => {
-      observer.disconnect();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    const step = () => {
+      const dx = s.x - ax, dy = s.y - ay, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, stretch = d - L;
+      let fx = -AIR * s.vx, fy = GRAVITY - AIR * s.vy, twist = -1.5 * s.va;
+      if (stretch > 0 && dy > 0) { // above the hook the cord is just a loose coil
+        if (taut < 0) taut = time;
+        const pull = Math.max(0, CORD_STIFF * stretch + CORD_DAMP * (s.vx * ux + s.vy * uy)); // a cord can pull, never push
+        fx -= pull * ux; fy -= pull * uy;
+        twist = TWIST_STIFF * (Math.atan2(-dx, dy) - s.a) - TWIST_DAMP * s.va;
+      }
+      s.vx += fx * STEP; s.vy += fy * STEP; s.va += twist * STEP;
+      s.x += s.vx * STEP; s.y += s.vy * STEP; s.a += s.va * STEP;
+      time += STEP;
     };
+    const glow = () => {
+      if (still) return 1;
+      if (taut < 0) return 0;
+      const t = time - taut;                       // two quick flickers, then steady
+      if (t < 0.06) return 0.8;
+      if (t < 0.16) return 0.08;
+      if (t < 0.24) return 0.6;
+      if (t < 0.42) return 0.12;
+      return Math.min(1, 0.4 + (t - 0.42) * 2.2);
+    };
+    const draw = () => {
+      const dx = s.x - ax, dy = s.y - ay, d = Math.hypot(dx, dy), slack = Math.max(0, L - d);
+      const bow = Math.min(L * 0.5, Math.sqrt(slack * Math.max(d, 1) * 1.5)) * (1 + 0.18 * Math.sin(time * 15)) * (dx < 0 ? 1 : -1);
+      cord.current.setAttribute("d", `M${ax} ${ay}Q${(ax + s.x) / 2 + bow} ${(ay + s.y) / 2 + slack * 0.3} ${s.x} ${s.y + 4}`);
+      body.current.setAttribute("transform", `translate(${s.x} ${s.y}) rotate(${(s.a * 180) / Math.PI})`);
+      const g = glow();
+      on.current.style.opacity = g; beam.current.style.opacity = g;
+    };
+    const frame = (now) => {
+      acc += Math.min(0.05, (now - prev) / 1000); prev = now;
+      while (acc >= STEP) { step(); acc -= STEP; }
+      draw();
+      const calm = Math.abs(s.x - ax) < 0.4 && Math.hypot(s.vx, s.vy) < 2 && Math.abs(s.va) < 0.02 && time - taut > 1.2;
+      awake = calm ? awake - 1 : 30;
+      raf = awake > 0 ? requestAnimationFrame(frame) : 0;
+    };
+    const run = () => { if (!raf && !still) { prev = performance.now(); awake = 30; raf = requestAnimationFrame(frame); } };
+    const rest = () => { s.x = ax; s.y = ay + L + GRAVITY / CORD_STIFF; s.vx = s.vy = s.a = s.va = 0; };
+
+    measure();
+    if (still) { rest(); draw(); }
+    else { s.x = ax + L * 0.2; s.y = -size * 1.15; s.vx = -20; s.a = 0.08; s.va = -0.12; draw(); }
+
+    const push = (e) => {
+      if (!started || still) return;
+      const r = el.getBoundingClientRect(), side = e.clientX - r.left < s.x ? 1 : -1;
+      s.vx += side * (e.type === "click" ? 340 : 200); run();
+    };
+    const target = hit.current;
+    target.addEventListener("pointerenter", push); target.addEventListener("click", push);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) { started = true; run(); } }, { threshold: 0.45 });
+    io.observe(el);
+    const ro = new ResizeObserver(() => { measure(); if (started && !raf) rest(); draw(); });
+    ro.observe(el);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); target.removeEventListener("pointerenter", push); target.removeEventListener("click", push); };
   }, []);
 
   return (
-    <div
-      ref={wrapRef}
-      style={{ 
-        position: "relative", 
-        width: "100%", 
-        pointerEvents: "none", 
-        userSelect: "none",
-        // Allow bulb to be visible when falling from above
-        //paddingTop: "220px",
-        //marginTop: "-220px"
-        paddingTop: "0px",
-        marginTop: "0px"
-
-      }}
-    >
-      {/*
-        viewBox height = 340 — just enough for the wire + bulb + top of cone.
-        The cone polygon extends to y=1200 (outside viewBox) so it bleeds
-        down over the logo/form below via overflow:visible.
-      */}
-      <svg
-        //viewBox="0 0 800 220"\
-        viewBox="0 0 800 150"
-        width="100%"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ overflow: "visible", display: "block", maxHeight: "180px" }}
-        aria-hidden="true"
-      >
+    <div className="lamp" ref={wrap} aria-hidden="true">
+      <svg>
         <defs>
-          {/* Globe — warm lit glass */}
-          <radialGradient id="hb-globe" cx="38%" cy="32%" r="65%">
-            <stop offset="0%"   stopColor="#ffffff" stopOpacity="1"   />
-            <stop offset="18%"  stopColor="#fff9c4" stopOpacity="1"   />
-            <stop offset="45%"  stopColor="#ffcc44" stopOpacity="0.95"/>
-            <stop offset="72%"  stopColor="#ff8c00" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#3e1a00" stopOpacity="0.85"/>
-          </radialGradient>
-
-          {/* Filament core glow */}
-          <radialGradient id="hb-core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stopColor="#ffffff"     stopOpacity="0.95"/>
-            <stop offset="50%"  stopColor="#fff176"     stopOpacity="0.5" />
-            <stop offset="100%" stopColor="transparent" stopOpacity="0"   />
-          </radialGradient>
-
-          {/*
-            Light cone — Figma style: tight dark triangle, soft fade.
-            Apex at bulb, narrows to ~600px wide at bottom.
-            Dark gray (not orange) matching the Figma reference.
-          */}
-          <linearGradient id="hb-cone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stopColor="rgba(32,32,32,0.92)"/>
-            <stop offset="40%"  stopColor="rgba(24,24,24,0.70)"/>
-            <stop offset="75%"  stopColor="rgba(16,16,16,0.35)"/>
-            <stop offset="100%" stopColor="rgba(0,0,0,0)"       />
-          </linearGradient>
-
-          {/* Socket metal */}
-          <linearGradient id="hb-socket" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stopColor="#555"/>
-            <stop offset="45%"  stopColor="#ccc"/>
-            <stop offset="100%" stopColor="#777"/>
-          </linearGradient>
-
-          {/* Tiny warm glow — only right around the bulb, not a big circle */}
-          <filter id="hb-glow-inner" x="-150%" y="-150%" width="400%" height="400%">
-            <feGaussianBlur stdDeviation="5" result="blur"/>
-            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-          </filter>
+          <linearGradient id="lamp-beam" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff8e6" stopOpacity=".1" /><stop offset=".4" stopColor="#fff8e6" stopOpacity=".055" /><stop offset="1" stopColor="#fff8e6" stopOpacity=".012" /></linearGradient>
         </defs>
-
-        {/* ══════════════════════════════════════════════
-            SWINGING ASSEMBLY — cone + bulb move together again.
-            The rotation is driven by a CSS transform (style.transform)
-            rather than the SVG `transform` attribute. A CSS transform
-            on a will-change/transform-promoted layer is handled by the
-            GPU compositor: the browser rasterizes this group once and
-            then just repositions that layer each frame, instead of
-            recomputing layout/paint for the whole shape 60x/sec. That's
-            what removes the jitter while still letting the beam swing
-            with the bulb.
-            transformBox: "view-box" + transformOrigin: "400px 0px"
-            keep the pivot point identical to the old attribute-based
-            rotate(theta, 400, 0).
-            ══════════════════════════════════════════════ */}
-        <g
-          ref={groupRef}
-          style={{
-            willChange: "transform",
-            transformBox: "view-box",
-            transformOrigin: "400px 0px",
-          }}
-        >
-          <polygon
-            points="400,60  -2000,2400  2800,2400"
-            fill="url(#hb-cone)"
-          />
-
-          <image
-            href={bulbImage}
-            x="355"
-            y="-20"
-            width="90"
-            height="130"
-            preserveAspectRatio="xMidYMid meet"
-          />
+        <path ref={cord} fill="none" stroke="#4a4643" strokeWidth="3" strokeLinecap="round" />
+        <g ref={body}>
+          <polygon ref={beam} fill="url(#lamp-beam)" />
+          <image href={unlit} />
+          <image ref={on} href={lit} />
+          <circle ref={hit} className="hit" fill="transparent" />
         </g>
       </svg>
     </div>
