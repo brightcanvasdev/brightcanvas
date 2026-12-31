@@ -4,6 +4,8 @@ import BlogCollection from "../sections/BlogCollection";
 import Footer from "../components/Footer";
 import { useParams } from "react-router";
 import { WorkContent } from "../content/WorkContent";
+import { applySeo } from "../seo/Seo";
+import { stripHtml, shorten } from "../seo/site";
 import { ScrollToTop } from "../utils/ScrollToTop";
 import { fetchWorkByRouteName } from "../services/workService";
 
@@ -25,6 +27,7 @@ const WorkPage = () => {
       const work = await fetchWorkByRouteName(routeName);
       if (work) {
         setWorkData(work);
+        applySeo({ title: `${work.title} | Bright Canvas`, description: shorten(stripHtml(work.description)), path: `/work/workpage/${routeName}` });
       } else {
         setError("Work project not found");
       }

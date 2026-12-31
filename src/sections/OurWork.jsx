@@ -78,7 +78,7 @@ const OurWork = () => {
           works.map((work, index) => (
             <div key={work.id}>
               <Divider />
-              <NavLink to={`/work/workPage/${work.routeName}`}>
+              <NavLink to={`/work/workpage/${work.routeName}`}>
                 <div className=" flex justify-start lg:px-10 hover:text-project-orange transition-colors">
                   <span className="text-lg lg:text-xl">{work.title}</span>
                 </div>

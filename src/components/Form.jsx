@@ -1,6 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
+import { saveEnquiry } from "../services/tracking";
 
 const Form = () => {
+  const [sending, setSending] = useState(false);
+  // Keep a copy for the admin panel, then send the form as before.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    try { await saveEnquiry(new FormData(form)); } catch (error) { console.warn(error); }
+    form.submit();
+    setTimeout(() => setSending(false), 5000);
+  };
   return (
     <div
       id="form"
@@ -9,6 +21,7 @@ const Form = () => {
       <form
         action="https://getform.io/f/aroyywob"
         method="post"
+        onSubmit={handleSubmit}
         className="cabinetMedium contact-form flex flex-col justify-center items-center gap-8 lg:gap-10 "
       >
         <div className="w-full md:w-full flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 lg:gap-8 ">
@@ -34,7 +47,7 @@ const Form = () => {
             </label>
 
             <input
-              type="text"
+              type="email"
               name="email"
               id="email"
               autoComplete="email"
@@ -76,9 +89,10 @@ const Form = () => {
         <div className="grid place-items-center">
           <button
             type="submit"
+            disabled={sending}
             className="max-w-max h-10 flex items-center gap-2 px-12 rounded-4xl font-medium text-base lg:text-xl bg-white hover:bg-project-orange hover:text-white transition-all transition-discrete ease-out hover:scale-110 text-black cabinetMedium"
           >
-            Submit Request
+            {sending ? "Sending..." : "Submit Request"}
           </button>
         </div>
       </form>

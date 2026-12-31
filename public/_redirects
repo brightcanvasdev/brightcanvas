@@ -1,1 +1,7 @@
-/*    /index.html   200
+/work/*           /design    301
+/work             /design    301
+# Posts and service pages published after the last build open through the app
+/blog/blogpage/*  /app.html  200
+/blog/blogPage/*  /app.html  200
+/services/*       /app.html  200
+# Anything else shows 404.html with a real "not found" answer

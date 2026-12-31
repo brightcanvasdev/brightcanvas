@@ -1,8 +1,20 @@
 import React from "react";
 import { NavLink } from "react-router";
 import Divider from "./Divider";
+import { useSiteContent } from "../services/siteContentService";
+import { useServicePages } from "../services/servicePageService";
+import { servicePath } from "../seo/site";
 
 const Footer = () => {
+  const { business = {} } = useSiteContent();
+  const services = useServicePages() || [];
+  const details = [
+    business.legalName,
+    business.address,
+    business.phone,
+    business.gstin && `GSTIN ${business.gstin}`,
+  ].filter(Boolean);
+
   return (
     <footer className="w-[90%] p-4 lg:p-8 bg-[#212121] rounded-4xl lg:rounded-4xl flex flex-col md:flex-row justify-between items-center gap-5">
       {/* Logo */}
@@ -33,10 +45,24 @@ const Footer = () => {
             <NavLink to="/contact">Contact</NavLink>
           </li>
         </ul>
+        {services.length > 0 && (
+          <ul className="flex flex-wrap items-center justify-center list-none gap-x-6 gap-y-2 text-sm text-gray-300">
+            {services.map((page) => (
+              <li key={page.slug}>
+                <NavLink to={servicePath(page)}>{page.label}</NavLink>
+              </li>
+            ))}
+          </ul>
+        )}
         <Divider />
         <span className="w-full lg:w-max text-gray-300 text-sm lg:text-sm">
           © 2026 Brightcanvas.in All Rights Reserved
         </span>
+        {details.length > 0 && (
+          <span className="w-full text-gray-400 text-xs text-center">
+            {details.join(" · ")}
+          </span>
+        )}
       </div>
       {/* Socails */}
       <div className="">

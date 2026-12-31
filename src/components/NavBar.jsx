@@ -87,7 +87,7 @@ const NavBar = () => {
         <li className="">
           {/*<NavLink to="/design">Design</NavLink>*/}
           <NavLink
-            to="/Design"
+            to="/design"
             end
             className={({ isActive }) =>
               isActive ? "nav-link active" : "nav-link"

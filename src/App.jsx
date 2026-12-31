@@ -1,56 +1,27 @@
-import "./App.css";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
+import RouteSeo from "./seo/Seo";
+import Layout from "./site/Layout";
 
-// Components
-import NavBar from "./components/NavBar";
-import Footer from "./components/Footer";
-import CustomCursor from "./components/CustomCursor1";
-//import FluidCursorEffect from "./components/FluidCursorEffect";
-
-// Pages
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Blog from "./pages/Blog";
-import Work from "./pages/Work";
-import BlogPage from "./pages/BlogPage";
-import WorkPage from "./pages/WorkPage";
-import ContactPage from "./pages/ContactPage";
-import NotFound from "./pages/NotFound";
-import Tech from "./pages/Tech";
-import Design from "./pages/Design";
-
-/* Layout wrapper — adds NavBar to all public pages */
-const PublicLayout = () => (
-  <div className="flex flex-col items-center w-full min-h-screen">
-    <NavBar />
-    <Outlet />
-  </div>
-);
-
-function App() {
+/** Router and pages come from main.jsx in the browser and entry-server.jsx at build time. */
+export default function App({ Router, routerProps, pages: P }) {
   return (
-    <BrowserRouter>
-      {/* Fluid smoke trail — transparent overlay, behind cursor, above bg */}
-      {/*<FluidCursorEffect />/}
-      {/* Custom Brush Cursor */}
-      <CustomCursor />
-
+    <Router {...routerProps}>
+      <RouteSeo />
       <Routes>
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/tech" element={<Tech />} />
-          <Route path="/design" element={<Design />} />
-          <Route path="/blog/blogPage/:routeName" element={<BlogPage />} />
-          <Route path="/work/workPage/:routeName" element={<WorkPage />} />
-          <Route path="*" element={<NotFound />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<P.Home />} />
+          <Route path="/about" element={<P.About />} />
+          <Route path="/design" element={<P.Design />} />
+          <Route path="/tech" element={<P.Tech />} />
+          <Route path="/blog" element={<P.Blog />} />
+          <Route path="/blog/blogpage/:routeName" element={<P.BlogPage />} />
+          <Route path="/services/:slug" element={<P.ServicePage />} />
+          <Route path="/contact" element={<P.ContactPage />} />
+          {/* Project pages are switched off for now */}
+          <Route path="/work/*" element={<Navigate to="/design" replace />} />
+          <Route path="*" element={<P.NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
-
-export default App;

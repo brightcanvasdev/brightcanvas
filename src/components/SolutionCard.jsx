@@ -4,7 +4,7 @@ import { NavLink } from "react-router";
 
 const SolutionCard = ({ iconsURL, title, desc, navLink }) => {
   return (
-    <NavLink to={`/work/workPage/${navLink}`}>
+    <NavLink to={`/work/workpage/${navLink}`}>
       {/* // <NavLink to={`/${navLink}`}> */}
       <div className="solutionCard  gap-2 lg:gap-3">
         <div className="">
